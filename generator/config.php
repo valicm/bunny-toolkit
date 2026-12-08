@@ -21,7 +21,8 @@ declare(strict_types=1);
  * - responseSchemas: "METHOD /path" => component schema name, for a JSON
  *   response body the spec leaves out. Takes precedence over responseKinds.
  * - experimental: the API is outside the backward compatibility promise, so
- *   breaking changes to it don't need a major version.
+ *   breaking changes to it don't need a major version, and operations Bunny
+ *   removes from its spec go with them instead of being kept in specs/removed/.
  *
  * Names here only apply to operations that aren't in generator/api.lock.json
  * yet; locked operations keep their names until the next major version.

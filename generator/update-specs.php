@@ -8,7 +8,7 @@ declare(strict_types=1);
  *
  * Operations in generator/api.lock.json that a new spec no longer has are
  * saved to specs/removed/, so the generator keeps them, deprecated, until the
- * next major version.
+ * next major version. Experimental APIs keep nothing.
  *
  * Usage: composer update-specs && composer generate
  */
@@ -20,7 +20,7 @@ use Valicm\BunnyToolkit\Generator\RemovedOperations;
 require __DIR__ . '/../vendor/autoload.php';
 
 $root = dirname(__DIR__);
-/** @var array<string, array{file: string, source: string, namespace: string}> $config */
+/** @var array<string, array{file: string, source: string, namespace: string, experimental?: bool}> $config */
 $config = require __DIR__ . '/config.php';
 $lockFile = __DIR__ . '/api.lock.json';
 $lock = is_file($lockFile) ? Json::decodeFile($lockFile) : [];
@@ -41,13 +41,13 @@ foreach ($config as $name => $spec) {
 
     $file = $root . '/' . $spec['file'];
     $keptFile = $root . '/' . RemovedOperations::file($spec['file']);
-    $kept = RemovedOperations::update(
+    $kept = RemovedOperations::appliesTo($spec) ? RemovedOperations::update(
         is_file($file) ? Json::decodeFile($file) : [],
         (array) json_decode($contents, true),
         is_file($keptFile) ? Json::decodeFile($keptFile) : [],
         array_keys(ApiSurface::fromJson($lock[$spec['namespace']] ?? [])['operations']),
         date('Y-m-d'),
-    );
+    ) : [];
 
     file_put_contents($file, json_encode($data, $flags) . "\n");
     fwrite(\STDOUT, sprintf("%-18s %s\n", $name, $spec['file']));

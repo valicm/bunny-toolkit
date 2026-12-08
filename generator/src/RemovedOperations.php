@@ -11,6 +11,10 @@ namespace Valicm\BunnyToolkit\Generator;
  * a spec, with the schemas it needs, to specs/removed/<spec>.json. The
  * generator merges them back and marks them deprecated, so an endpoint removed
  * upstream doesn't break callers within a major version.
+ *
+ * Experimental APIs keep nothing: they're outside the backward compatibility
+ * promise, and an operation kept there can hold the name of the one Bunny
+ * replaced it with.
  */
 final class RemovedOperations
 {
@@ -20,6 +24,16 @@ final class RemovedOperations
     public const REMOVED_ON = 'x-removed-on';
 
     private const METHODS = ['get', 'put', 'post', 'patch', 'delete'];
+
+    /**
+     * Whether an API keeps the operations Bunny removes from its spec.
+     *
+     * @param array{experimental?: bool} $config The API's entry in generator/config.php.
+     */
+    public static function appliesTo(array $config): bool
+    {
+        return !($config['experimental'] ?? false);
+    }
 
     /**
      * The file that keeps a spec's removed operations, e.g. specs/removed/core.json.

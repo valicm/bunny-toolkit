@@ -139,6 +139,13 @@ final class RemovedOperationsTest extends TestCase
         self::assertSame('Get Pull Zone', Json::str(Json::map(Json::map($spec, 'paths'), '/pullzone/{id}')['get'] ?? null, 'summary'));
     }
 
+    public function testExperimentalApisKeepNothing(): void
+    {
+        self::assertTrue(RemovedOperations::appliesTo(['file' => 'specs/core.json']));
+        self::assertTrue(RemovedOperations::appliesTo(['experimental' => false]));
+        self::assertFalse(RemovedOperations::appliesTo(['experimental' => true]));
+    }
+
     public function testFileLivesNextToTheSpec(): void
     {
         self::assertSame('specs/removed/core.json', RemovedOperations::file('specs/core.json'));

@@ -11,7 +11,8 @@ declare(strict_types=1);
  *
  * --allow-breaking accepts breaking changes and drops everything kept for
  * compatibility: the operations in specs/removed/ (the files are deleted) and
- * the enum cases Bunny removed.
+ * the enum cases Bunny removed. Experimental APIs never keep removed
+ * operations; a specs/removed/ file for one is deleted too.
  */
 
 use Valicm\BunnyToolkit\Generator\ApiSurface;
@@ -37,7 +38,7 @@ foreach ($config as $name => $spec) {
     $locked = ApiSurface::fromJson($lock[$namespace] ?? []);
     $data = Json::decodeFile($root . '/' . $spec['file']);
     $keptFile = $root . '/' . RemovedOperations::file($spec['file']);
-    if (is_file($keptFile) && !$allowBreaking) {
+    if (is_file($keptFile) && !$allowBreaking && RemovedOperations::appliesTo($spec)) {
         $data = RemovedOperations::merge($data, Json::decodeFile($keptFile));
     }
     $generator = new SpecGenerator($data, $spec, 'Valicm\\BunnyToolkit\\Api', $locked, keepRemoved: !$allowBreaking);
@@ -113,13 +114,12 @@ foreach ($files as $path => $contents) {
     }
     file_put_contents($file, $contents);
 }
-if ($allowBreaking) {
-    foreach ($config as $spec) {
-        $keptFile = $root . '/' . RemovedOperations::file($spec['file']);
-        if (is_file($keptFile)) {
-            unlink($keptFile);
-            @rmdir(dirname($keptFile));
-        }
+foreach ($config as $spec) {
+    $keptFile = $root . '/' . RemovedOperations::file($spec['file']);
+    if (is_file($keptFile) && ($allowBreaking || !RemovedOperations::appliesTo($spec))) {
+        unlink($keptFile);
+        // Only succeeds once no spec keeps anything.
+        @rmdir(dirname($keptFile));
     }
 }
 ksort($surfaces);
