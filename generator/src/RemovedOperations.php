@@ -75,8 +75,11 @@ final class RemovedOperations
                     || !in_array(strtoupper($method) . ' ' . $path, $locked, true)) {
                     continue;
                 }
-                // The path may be gone too, so the operation carries its path-level parameters.
+                // The path may be gone too, so the operation carries its path-level parameters and servers.
                 $operation['parameters'] = self::inlineParameters(Json::map($item, 'parameters'), Json::map($operation, 'parameters'));
+                if (!Json::has($operation, 'servers') && Json::has($item, 'servers')) {
+                    $operation['servers'] = Json::map($item, 'servers');
+                }
                 $operation[self::REMOVED_ON] = $today;
                 $paths[$path][$method] = $operation;
             }

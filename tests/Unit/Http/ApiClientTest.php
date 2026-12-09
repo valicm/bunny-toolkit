@@ -52,6 +52,17 @@ final class ApiClientTest extends TestCase
         self::assertSame('valicm/bunny-toolkit', $request->getHeaderLine('User-Agent'));
     }
 
+    public function testSendsAnAbsoluteUrlToItsOwnHost(): void
+    {
+        $this->http->respondJson(200, []);
+
+        $this->api->json('GET', 'https://logs.example.com/scripts/7', ['order' => 'asc']);
+
+        $request = $this->http->requests[0];
+        self::assertSame('https://logs.example.com/scripts/7?order=asc', (string) $request->getUri());
+        self::assertSame('secret-key', $request->getHeaderLine('AccessKey'));
+    }
+
     public function testBuildsTheQueryString(): void
     {
         $this->http->respond(204);

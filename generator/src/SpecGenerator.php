@@ -16,6 +16,7 @@ namespace Valicm\BunnyToolkit\Generator;
  *     defaultResource?: string,
  *     resourceNames?: array<string, string>,
  *     methodNames?: array<string, string>,
+ *     paramNames?: array<string, array<string, string>>,
  *     slashParams?: list<string>,
  *     preferOperationId?: bool,
  *     responseKinds?: array<string, 'json'|'text'|'stream'|'none'>,
@@ -35,6 +36,7 @@ namespace Valicm\BunnyToolkit\Generator;
  *     key: string,
  *     httpMethod: string,
  *     path: string,
+ *     server: ?string,
  *     name: string,
  *     summary: ?string,
  *     description: ?string,
@@ -247,12 +249,13 @@ final class SpecGenerator
                     'key' => $key,
                     'httpMethod' => strtoupper($httpMethod),
                     'path' => $path,
+                    'server' => $this->operationServer($item, $operation),
                     'name' => $name,
                     'summary' => Json::str($operation, 'summary'),
                     'description' => Json::str($operation, 'description'),
                     'deprecated' => Json::isTrue($operation, 'deprecated'),
                     'removedOn' => Json::str($operation, RemovedOperations::REMOVED_ON),
-                    'params' => $this->params($path, Json::map($item, 'parameters'), Json::map($operation, 'parameters'), $operation, $lockedParams),
+                    'params' => $this->params($path, Json::map($item, 'parameters'), Json::map($operation, 'parameters'), $operation, $lockedParams, $this->config['paramNames'][$key] ?? []),
                     'body' => $body,
                     'response' => $this->declaredResponse($key) ?? $this->response($operation),
                 ];
@@ -282,9 +285,10 @@ final class SpecGenerator
      * @param array<array-key, mixed> $own Operation parameters, which override shared ones.
      * @param array<array-key, mixed> $operation
      * @param array<string, string> $locked Locked parameter key => signature.
+     * @param array<string, string> $names Parameter key => name from paramNames, for parameters not in the lock.
      * @return list<Param>
      */
-    private function params(string $path, array $shared, array $own, array $operation, array $locked): array
+    private function params(string $path, array $shared, array $own, array $operation, array $locked, array $names = []): array
     {
         $byKey = [];
         foreach ([...$shared, ...$own] as $param) {
@@ -316,7 +320,7 @@ final class SpecGenerator
             $entries[] = [$in, (string) Json::str($param, 'name'), Json::isTrue($param, 'required'), $param];
         }
 
-        // Locked names are reserved first, so new parameters can't take them.
+        // Locked and configured names are reserved first, so new parameters can't take them.
         $taken = [];
         if (Json::has($operation, 'requestBody')) {
             $taken['body'] = true;
@@ -324,6 +328,8 @@ final class SpecGenerator
         foreach ($entries as [$in, $wireName]) {
             if (isset($locked[$in . ':' . $wireName])) {
                 $taken[strtolower(ApiSurface::parseParam($locked[$in . ':' . $wireName])['name'])] = true;
+            } elseif (isset($names[$in . ':' . $wireName])) {
+                $taken[strtolower($names[$in . ':' . $wireName])] = true;
             }
         }
 
@@ -332,7 +338,7 @@ final class SpecGenerator
             $key = $in . ':' . $wireName;
             $params[] = [
                 'key' => $key,
-                'name' => isset($locked[$key]) ? ApiSurface::parseParam($locked[$key])['name'] : Naming::unique(Naming::camel($wireName), $taken),
+                'name' => isset($locked[$key]) ? ApiSurface::parseParam($locked[$key])['name'] : ($names[$key] ?? Naming::unique(Naming::camel($wireName), $taken)),
                 'wireName' => $wireName,
                 'in' => $in,
                 'required' => $required || self::lockedAsRequired($locked, $key),
@@ -480,9 +486,34 @@ final class SpecGenerator
         return $target;
     }
 
+    /**
+     * The API's base URL: the configured one, or the spec's first server.
+     */
+    private function baseUrl(): string
+    {
+        return rtrim($this->config['baseUrl'] ?? Json::str(Json::map($this->spec, 'servers')[0] ?? null, 'url') ?? '', '/');
+    }
+
+    /**
+     * The server an operation, or else its path, declares, when it isn't the API's base URL.
+     *
+     * @param mixed $item The path item.
+     * @param array<array-key, mixed> $operation
+     */
+    private function operationServer(mixed $item, array $operation): ?string
+    {
+        $url = Json::str(Json::map($operation, 'servers')[0] ?? null, 'url')
+            ?? Json::str(Json::map($item, 'servers')[0] ?? null, 'url');
+        if ($url === null || preg_match('#^https?://#i', $url) !== 1 || rtrim($url, '/') === $this->baseUrl()) {
+            return null;
+        }
+
+        return rtrim($url, '/');
+    }
+
     private function apiFile(): string
     {
-        $server = $this->config['baseUrl'] ?? Json::str(Json::map($this->spec, 'servers')[0] ?? null, 'url') ?? '';
+        $server = $this->baseUrl();
         $accessors = [];
         foreach (array_keys($this->resources) as $class) {
             $description = $this->resourceDescriptions[$class] ?? '';
@@ -495,7 +526,7 @@ final class SpecGenerator
             ['Valicm\\BunnyToolkit\\Http\\ApiClient'],
             self::docblock(['bunny.net ' . $this->config['title'] . '.', ...$this->experimentalNote()]) .
             "final class {$this->apiClass}\n{\n"
-            . sprintf("    public const BASE_URL = %s;\n\n", var_export(rtrim($server, '/'), true))
+            . sprintf("    public const BASE_URL = %s;\n\n", var_export($server, true))
             . "    public function __construct(\n        private readonly ApiClient \$client,\n    ) {}\n\n"
             . implode("\n", $accessors)
             . "}\n",
@@ -561,7 +592,7 @@ final class SpecGenerator
         $doc = [];
         $doc[] = self::oneLine($operation['summary'] ?? $operation['name']);
         $doc[] = '';
-        $doc[] = '`' . $operation['httpMethod'] . ' ' . $operation['path'] . '`';
+        $doc[] = '`' . $operation['httpMethod'] . ' ' . $operation['server'] . $operation['path'] . '`';
         $description = self::oneLine($operation['description'] ?? '');
         if ($description !== '' && $description !== self::oneLine($operation['summary'] ?? '')) {
             $doc[] = '';
@@ -693,8 +724,10 @@ final class SpecGenerator
     private function pathExpression(array $operation): string
     {
         $pathParams = array_filter($operation['params'], static fn(array $param): bool => $param['in'] === 'path');
+        // An operation on another host is sent to its absolute URL.
+        $template = $operation['server'] . $operation['path'];
         if ($pathParams === []) {
-            return var_export($operation['path'], true);
+            return var_export($template, true);
         }
         $values = [];
         $slashes = [];
@@ -707,7 +740,7 @@ final class SpecGenerator
 
         return sprintf(
             '$this->client->path(%s, [%s]%s)',
-            var_export($operation['path'], true),
+            var_export($template, true),
             implode(', ', $values),
             $slashes === [] ? '' : ', keepSlashes: [' . implode(', ', $slashes) . ']',
         );

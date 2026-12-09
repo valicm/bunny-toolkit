@@ -289,8 +289,11 @@ instead:
 - **`methodNames`:** name a new operation, e.g. `'POST /purge' => 'purgeUrl'`.
   Generation fails when two operations in a resource get the same name.
   Operations already in the lock keep their names (see [Versioning](#versioning)).
+- **`paramNames`:** name a new parameter, e.g. `'GET /{scriptId}' =>
+  ['query:Type' => 'typeLabel']` where `type` is taken by another parameter.
 - **`baseUrl`:** the API's base URL, for a spec that lists no servers (the
-  Logging API's).
+  Logging API's). An operation whose path declares its own server, like Edge
+  Script logs on `scripting-logging.bunny.net`, is sent there.
 - **`responseKinds`:** declare a response body the spec leaves out (the
   storage download is one).
 - **`responseSchemas`:** name the component schema of a JSON response the
