@@ -11,14 +11,12 @@ use Valicm\BunnyToolkit\Http\ApiClient;
 use Valicm\BunnyToolkit\Http\ApiException;
 
 /**
- * Request associated to the live metrics.
+ * Where databases are loaded right now: on a primary, on replicas only, or nowhere.
  *
  * @experimental Outside the backward compatibility promise; may change in any release.
  *
- * @phpstan-import-type LiveMetricsForDBPayload from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type LiveMetricsForDBResponse from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type LiveMetricsForGroupPayload from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type LiveMetricsForGroupResponse from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type LiveMetricsDatabasesV3Payload from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type LiveMetricsDatabasesV3Response from \Valicm\BunnyToolkit\Api\Database\Types
  */
 final class LiveMetrics
 {
@@ -27,43 +25,22 @@ final class LiveMetrics
     ) {}
 
     /**
-     * Live metrics DBs
+     * Live metrics of databases
      *
-     * `POST /v1/live/live_db`
+     * `POST /v3/live/live_db`
      *
-     * Get the live metrics for databases, you need to pass the database ids with the header: `db-ids`.
+     * Where each database named in the body is loaded: on a primary (with the regions serving it), on replicas only, or nowhere. A database is left out when the account does not own it, when its group's metrics could not be read, or when the cluster names a primary region the API does not know; the databases of a group whose liveness could not be checked answer Offline. A key granted named databases sees those only. ### Permission `Database.Read` on the database collection.
      *
-     * @param LiveMetricsForDBPayload $body
-     * @return LiveMetricsForDBResponse
-     *
-     * @throws ApiException When Bunny answers with an error status.
-     * @throws ClientExceptionInterface When the request cannot be sent.
-     */
-    public function liveMetricsDBs(array $body): mixed
-    {
-        /** @var LiveMetricsForDBResponse $data */
-        $data = $this->client->json('POST', '/v1/live/live_db', json: (object) $body);
-
-        return $data;
-    }
-
-    /**
-     * Live metrics Groups
-     *
-     * `POST /v1/live/live_group`
-     *
-     * Get the live metrics for groups, you need to pass the database ids with the header: `group-ids`.
-     *
-     * @param LiveMetricsForGroupPayload $body
-     * @return LiveMetricsForGroupResponse
+     * @param LiveMetricsDatabasesV3Payload $body The databases to ask about.
+     * @return LiveMetricsDatabasesV3Response
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
-    public function liveMetricsGroups(array $body): mixed
+    public function liveMetricsOfDatabases(array $body): mixed
     {
-        /** @var LiveMetricsForGroupResponse $data */
-        $data = $this->client->json('POST', '/v1/live/live_group', json: (object) $body);
+        /** @var LiveMetricsDatabasesV3Response $data */
+        $data = $this->client->json('POST', '/v3/live/live_db', json: (object) $body);
 
         return $data;
     }

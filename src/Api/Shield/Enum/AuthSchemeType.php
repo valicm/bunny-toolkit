@@ -7,7 +7,7 @@ declare(strict_types=1);
 namespace Valicm\BunnyToolkit\Api\Shield\Enum;
 
 /**
- * The type of security scheme as defined in the OpenAPI specification.
+ * AuthSchemeType values in the bunny.net Shield API.
  */
 enum AuthSchemeType: string
 {

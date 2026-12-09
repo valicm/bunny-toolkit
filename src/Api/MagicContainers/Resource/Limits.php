@@ -26,7 +26,7 @@ final class Limits
      *
      * `GET /limits`
      *
-     * Retrieves the current resource limits and usage for the authenticated user, including application counts and instance limits.
+     * Retrieves the current resource limits and usage for the authenticated user, including application counts and instance limits. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @return UserLimits
      *

@@ -7,7 +7,7 @@ declare(strict_types=1);
 namespace Valicm\BunnyToolkit\Api\Shield\Enum;
 
 /**
- * WafValueKind values in the bunny.net Shield API.
+ * Mirrors BunnyNet.Backend.CDS.Services.Shield.Domain.Waf.WafValueKind. The API owns this copy for the same reason as BunnyNet.Backend.CDS.Services.Shield.Api.Waf.Models.WafRuleOperatorType. Staging writes the value as a name, so the enum has the string converter.
  */
 enum WafValueKind: string
 {

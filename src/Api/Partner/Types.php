@@ -290,7 +290,7 @@ namespace Valicm\BunnyToolkit\Api\Partner;
  * }
  * @phpstan-type UsageBreakdown array{
  *     Usage?: float,
- *     TotalUnits?: int,
+ *     TotalUnits?: float,
  *     MeasuringUnit?: string|null,
  * }
  * @phpstan-type UserAuditLog array{

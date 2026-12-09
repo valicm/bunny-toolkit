@@ -18,6 +18,8 @@ use Valicm\BunnyToolkit\Http\ApiException;
  * @phpstan-import-type DetachVolumeResponse from \Valicm\BunnyToolkit\Api\MagicContainers\Types
  * @phpstan-import-type ListVolumesResponse from \Valicm\BunnyToolkit\Api\MagicContainers\Types
  * @phpstan-import-type PatchVolumeRequest from \Valicm\BunnyToolkit\Api\MagicContainers\Types
+ * @phpstan-import-type SetVolumeMountsRequest from \Valicm\BunnyToolkit\Api\MagicContainers\Types
+ * @phpstan-import-type SetVolumeMountsResponse from \Valicm\BunnyToolkit\Api\MagicContainers\Types
  * @phpstan-import-type UpdateVolumeResponse from \Valicm\BunnyToolkit\Api\MagicContainers\Types
  */
 final class Volumes
@@ -31,7 +33,7 @@ final class Volumes
      *
      * `PATCH /apps/{appId}/volumes/{volumeId}`
      *
-     * Partially updates a volume template's configuration including name and size. Only provided fields will be updated.
+     * Partially updates a volume template's configuration including name and size. Only provided fields will be updated. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId
      * @param string $volumeId
@@ -54,7 +56,7 @@ final class Volumes
      *
      * `DELETE /apps/{appId}/volumes/{volumeId}`
      *
-     * Deletes all volume instances for a volume template. All instances must be detached before deletion.
+     * Deletes a volume template and all its instances. The volume must be detached from the application and all instances must be detached before deletion. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId
      * @param string $volumeId
@@ -72,11 +74,34 @@ final class Volumes
     }
 
     /**
+     * Set Volume Mounts
+     *
+     * `PUT /apps/{appId}/volumes/{volumeId}/mounts`
+     *
+     * Sets every application container that mounts the volume and the path it is mounted at, in a single application update. Containers left out of the list stop mounting the volume; an empty list detaches it from the application. Scoped API key permission: - `MagicContainers.Update`
+     *
+     * @param string $appId
+     * @param string $volumeId
+     * @param SetVolumeMountsRequest $body
+     * @return SetVolumeMountsResponse
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function setVolumeMounts(string $appId, string $volumeId, array $body): mixed
+    {
+        /** @var SetVolumeMountsResponse $data */
+        $data = $this->client->json('PUT', $this->client->path('/apps/{appId}/volumes/{volumeId}/mounts', ['appId' => $appId, 'volumeId' => $volumeId]), json: (object) $body);
+
+        return $data;
+    }
+
+    /**
      * List Volumes
      *
      * `GET /apps/{appId}/volumes`
      *
-     * Lists all volume templates and their instances for an application, including usage statistics.
+     * Lists all volume templates and their instances for an application, including usage statistics. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param string $appId
      * @return ListVolumesResponse
@@ -97,7 +122,7 @@ final class Volumes
      *
      * `POST /apps/{appId}/volumes/{volumeId}/detach`
      *
-     * Detaches a volume template from all application containers.
+     * Detaches a volume template from all application containers. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId
      * @param string $volumeId
@@ -119,7 +144,7 @@ final class Volumes
      *
      * `DELETE /apps/{appId}/volumes/{volumeId}/instances/{instanceId}`
      *
-     * Deletes a specific volume instance. The volume must be detached before deletion.
+     * Deletes a specific volume instance. The volume must be detached before deletion. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId
      * @param string $volumeId

@@ -28,7 +28,7 @@ final class Endpoints
      *
      * `PUT /apps/{appId}/endpoints/{endpointId}`
      *
-     * Update an existing endpoint for given application
+     * Update an existing endpoint for given application Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId The ID of the application
      * @param string $endpointId The display name of the endpoint to update
@@ -47,7 +47,7 @@ final class Endpoints
      *
      * `DELETE /apps/{appId}/endpoints/{endpointId}`
      *
-     * Delete endpoint of a container for given application.
+     * Delete endpoint of a container for given application. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId The ID of the application
      * @param string $endpointId The ID of the endpoint to delete
@@ -65,7 +65,7 @@ final class Endpoints
      *
      * `GET /apps/{appId}/endpoints`
      *
-     * List endpoints from all containers for given application
+     * List endpoints from all containers for given application Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param string $appId The ID of the application
      * @return ListEndpointsResponse
@@ -86,7 +86,7 @@ final class Endpoints
      *
      * `POST /apps/{appId}/containers/{containerId}/endpoints`
      *
-     * Add CDN or Anycast endpoint to a container of given application.
+     * Add CDN or Anycast endpoint to a container of given application. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId The ID of the application
      * @param string $containerId The ID of the container template

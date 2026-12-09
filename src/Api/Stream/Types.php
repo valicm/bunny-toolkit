@@ -58,7 +58,7 @@ namespace Valicm\BunnyToolkit\Api\Stream;
  *     headers?: array<string, string>|null,
  *     title?: string|null,
  * }
- * @phpstan-type IssueCodes 0|1|2|3|4|5|6|7|8|9|10|11|12
+ * @phpstan-type IssueCodes 0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25
  * @phpstan-type MetaTagModel array{
  *     property?: string|null,
  *     value?: string|null,
@@ -227,6 +227,7 @@ namespace Valicm\BunnyToolkit\Api\Stream;
  *     hasMP4Fallback: bool,
  *     collectionId?: string|null,
  *     thumbnailFileName?: string|null,
+ *     playlistUrl?: string|null,
  *     thumbnailUrl?: string|null,
  *     thumbnailBlurhash?: string|null,
  *     averageWatchTime: int,
@@ -326,6 +327,18 @@ namespace Valicm\BunnyToolkit\Api\Stream;
  *     mp4Fallback?: int,
  *     miscellaneous?: int,
  *     calculatedAt?: string,
+ * }
+ * @phpstan-type VideoTrimModel array{
+ *     status?: string|null,
+ *     accuracy?: string|null,
+ *     requested?: VideoTrimRangeModel|null,
+ *     applied?: VideoTrimRangeModel|null,
+ *     originalLength?: int,
+ *     createdAt?: string,
+ * }
+ * @phpstan-type VideoTrimRangeModel array{
+ *     start?: float,
+ *     end?: float|null,
  * }
  */
 final class Types {}

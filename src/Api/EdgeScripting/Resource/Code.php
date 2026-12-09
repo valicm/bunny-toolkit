@@ -27,6 +27,8 @@ final class Code
      *
      * `GET /compute/script/{id}/code`
      *
+     * Scoped API key permissions (any one of): - `EdgeScript.Read` - `EdgeScript.Update`
+     *
      * @param int $id The ID of the code for which the script that will be returned
      * @return EdgeScriptCodeModel
      *
@@ -45,6 +47,8 @@ final class Code
      * Set Code
      *
      * `POST /compute/script/{id}/code`
+     *
+     * Scoped API key permission: - `EdgeScript.Update`
      *
      * @param int $id The ID of the code for which the script that will be returned
      * @param UpdateEdgeScriptCodeModel $body

@@ -7,7 +7,7 @@ declare(strict_types=1);
 namespace Valicm\BunnyToolkit\Api\Shield\Enum;
 
 /**
- * Where an authentication credential is transmitted in the HTTP request.
+ * AuthLocation values in the bunny.net Shield API.
  */
 enum AuthLocation: string
 {

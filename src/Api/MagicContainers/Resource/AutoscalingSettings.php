@@ -26,7 +26,7 @@ final class AutoscalingSettings
      *
      * `GET /apps/{appId}/autoscaling`
      *
-     * Retrieves the current autoscaling settings for an application, including minimum and maximum replica counts.
+     * Retrieves the current autoscaling settings for an application, including minimum and maximum replica counts. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param string $appId The ID of the application
      * @return AutoscalingSettings2
@@ -47,7 +47,7 @@ final class AutoscalingSettings
      *
      * `PUT /apps/{appId}/autoscaling`
      *
-     * Updates the autoscaling settings for an application, including minimum and maximum replica counts.
+     * Updates the autoscaling settings for an application, including minimum and maximum replica counts. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId The ID of the application
      * @param AutoscalingSettings2|null $body Autoscaling settings to update

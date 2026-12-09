@@ -108,6 +108,14 @@ final class CoreApi
     }
 
     /**
+     * ScopedApiKeys endpoints.
+     */
+    public function scopedApiKeys(): Resource\ScopedApiKeys
+    {
+        return new Resource\ScopedApiKeys($this->client);
+    }
+
+    /**
      * Search endpoints.
      */
     public function search(): Resource\Search

@@ -16,9 +16,14 @@ use Valicm\BunnyToolkit\Http\ApiException;
  * @phpstan-import-type AddApplicationRequest from \Valicm\BunnyToolkit\Api\MagicContainers\Types
  * @phpstan-import-type AddApplicationResponse from \Valicm\BunnyToolkit\Api\MagicContainers\Types
  * @phpstan-import-type Application from \Valicm\BunnyToolkit\Api\MagicContainers\Types
+ * @phpstan-import-type ExecSessionRequest from \Valicm\BunnyToolkit\Api\MagicContainers\Types
+ * @phpstan-import-type ExecSessionResponse from \Valicm\BunnyToolkit\Api\MagicContainers\Types
+ * @phpstan-import-type GetApplicationLogLabelValuesResponse from \Valicm\BunnyToolkit\Api\MagicContainers\Types
+ * @phpstan-import-type ListApplicationLogLabelsResponse from \Valicm\BunnyToolkit\Api\MagicContainers\Types
  * @phpstan-import-type ListApplicationsResponse from \Valicm\BunnyToolkit\Api\MagicContainers\Types
  * @phpstan-import-type Overview from \Valicm\BunnyToolkit\Api\MagicContainers\Types
  * @phpstan-import-type PatchApplicationRequest from \Valicm\BunnyToolkit\Api\MagicContainers\Types
+ * @phpstan-import-type SearchApplicationLogsResponse from \Valicm\BunnyToolkit\Api\MagicContainers\Types
  * @phpstan-import-type Statistics from \Valicm\BunnyToolkit\Api\MagicContainers\Types
  * @phpstan-import-type StatisticsCharts from \Valicm\BunnyToolkit\Api\MagicContainers\Types
  * @phpstan-import-type UsageSummary from \Valicm\BunnyToolkit\Api\MagicContainers\Types
@@ -34,7 +39,7 @@ final class Applications
      *
      * `POST /apps/{appId}/deploy`
      *
-     * Deploys an application, making it active and running.
+     * Deploys an application, making it active and running. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId
      *
@@ -51,7 +56,7 @@ final class Applications
      *
      * `POST /apps/{appId}/undeploy`
      *
-     * Undeploys an application, stopping all running instances.
+     * Undeploys an application, stopping all running instances. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId
      *
@@ -68,7 +73,7 @@ final class Applications
      *
      * `GET /apps/{appId}/statistics`
      *
-     * Retrieves historical statistics for an application including CPU, RAM, traffic, latency, and volume usage over a specified time period.
+     * Retrieves historical statistics for an application including CPU, RAM, traffic, latency, and volume usage over a specified time period. Scoped API key permission: - `MagicContainers.Statistics`
      *
      * @param string $appId
      * @param string $fromDate
@@ -94,7 +99,7 @@ final class Applications
      *
      * `GET /apps/{appId}/statistics/charts`
      *
-     * Retrieves historical charts for an application over a specified time period: CPU, RAM, traffic and ephemeral storage usage and limit per pod with the pod's region, instances in total and per region, active regions, usage and capacity per volume with the volume's region and pods, and the rolling updates of the period per region.
+     * Retrieves historical charts for an application over a specified time period: CPU, RAM, traffic and ephemeral storage usage and limit per pod with the pod's region, instances in total and per region, active regions, usage and capacity per volume with the volume's region and pods, and the rolling updates of the period per region. Scoped API key permission: - `MagicContainers.Statistics`
      *
      * @param string $appId
      * @param string $fromDate
@@ -118,7 +123,7 @@ final class Applications
      *
      * `GET /apps/{appId}/summary`
      *
-     * Retrieves usage summary for an application including latency, volume size, monthly cost, and status information.
+     * Retrieves usage summary for an application including latency, volume size, monthly cost, and status information. Scoped API key permission: - `MagicContainers.Statistics`
      *
      * @param string $appId
      * @return UsageSummary
@@ -139,7 +144,7 @@ final class Applications
      *
      * `GET /apps/{appId}/overview`
      *
-     * Retrieves comprehensive status overview for an application including latency, CPU/RAM usage, active instances, regions, and cost information.
+     * Retrieves comprehensive status overview for an application including latency, CPU/RAM usage, active instances, regions, and cost information. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param string $appId
      * @return Overview
@@ -160,7 +165,7 @@ final class Applications
      *
      * `GET /apps`
      *
-     * Lists all applications for the authenticated user with their current status.
+     * Lists all applications for the authenticated user with their current status. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param string|null $nextCursor
      * @param int|null $limit
@@ -182,7 +187,7 @@ final class Applications
      *
      * `POST /apps`
      *
-     * Creates a new application with the specified configuration including containers, volumes, region settings, and autoscaling.
+     * Creates a new application with the specified configuration including containers, volumes, region settings, and autoscaling. Scoped API key permission: - `MagicContainers.Create`
      *
      * @param AddApplicationRequest|null $body
      * @return AddApplicationResponse
@@ -203,6 +208,8 @@ final class Applications
      *
      * `GET /apps/{appId}`
      *
+     * Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
+     *
      * @param string $appId
      * @return Application
      *
@@ -222,7 +229,7 @@ final class Applications
      *
      * `PUT /apps/{appId}`
      *
-     * Updates an existing application with full replacement of all configuration fields.
+     * Updates an existing application with full replacement of all configuration fields. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId The ID of the application to update
      * @param AddApplicationRequest|null $body Complete application configuration
@@ -244,7 +251,7 @@ final class Applications
      *
      * `PATCH /apps/{appId}`
      *
-     * Partially updates an existing application using JSON Merge Patch semantics. Only provided fields will be updated; existing fields not included in the request will remain unchanged. For arrays (containers, volumes, endpoints), items with matching IDs will be updated, items without IDs will be added as new, and items not included will be deleted.
+     * Partially updates an existing application using JSON Merge Patch semantics. Only provided fields will be updated; existing fields not included in the request will remain unchanged. For arrays (containers, volumes, endpoints), items with matching IDs will be updated, items without IDs will be added as new, and items not included will be deleted. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId The ID of the application to update
      * @param PatchApplicationRequest|null $body Partial application configuration with only the fields to update
@@ -266,7 +273,7 @@ final class Applications
      *
      * `DELETE /apps/{appId}`
      *
-     * Marks the application for deletion and enqueues cleanup of all associated resources. Returns immediately; deletion is processed asynchronously.
+     * Marks the application for deletion and enqueues cleanup of all associated resources. Returns immediately; deletion is processed asynchronously. Scoped API key permission: - `MagicContainers.Delete`
      *
      * @param string $appId
      *
@@ -283,7 +290,7 @@ final class Applications
      *
      * `POST /apps/{appId}/restart`
      *
-     * Triggers a restart of all pods for the specified application.
+     * Triggers a restart of all pods for the specified application. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId
      *
@@ -293,5 +300,104 @@ final class Applications
     public function restartApplication(string $appId): void
     {
         $this->client->send('POST', $this->client->path('/apps/{appId}/restart', ['appId' => $appId]));
+    }
+
+    /**
+     * Get application log label values
+     *
+     * `GET /apps/{appId}/logs/labels/{labelId}`
+     *
+     * Scoped API key permission: - `MagicContainers.Logs`
+     *
+     * @param string $appId The application id.
+     * @param value-of<\Valicm\BunnyToolkit\Api\MagicContainers\Enum\LogLabel> $labelId
+     * @param string|null $from Lower bound of the time range. Defaults to 24 hours before `to` (or 24 hours ago) if omitted.
+     * @param string|null $to Upper bound of the time range. Defaults to the current time if omitted.
+     * @return GetApplicationLogLabelValuesResponse
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function getApplicationLogLabelValues(string $appId, string $labelId, ?string $from = null, ?string $to = null): mixed
+    {
+        /** @var GetApplicationLogLabelValuesResponse $data */
+        $data = $this->client->json('GET', $this->client->path('/apps/{appId}/logs/labels/{labelId}', ['appId' => $appId, 'labelId' => $labelId]), query: ['from' => $from, 'to' => $to]);
+
+        return $data;
+    }
+
+    /**
+     * Get application logs
+     *
+     * `GET /apps/{appId}/logs`
+     *
+     * Scoped API key permission: - `MagicContainers.Logs`
+     *
+     * @param string $appId Identifier of the application whose logs are read.
+     * @param string|null $from Lower bound of the time range. Defaults to 24 hours before `to` (or 24 hours ago) if omitted.
+     * @param string|null $to Upper bound of the time range. Defaults to the current time if omitted.
+     * @param list<string>|null $pod Restricts results to the given pods. Accepts comma-separated values (`pod=pod-a,pod-b`) or repeated parameters (`pod=pod-a&pod=pod-b`).
+     * @param list<string>|null $container Restricts results to the given containers. Accepts comma-separated values (`container=web,worker`) or repeated parameters (`container=web&container=worker`).
+     * @param list<string>|null $source Restricts results to the given log sources. Accepts comma-separated values (`source=stdout,stderr`) or repeated parameters (`source=stdout&source=stderr`).
+     * @param string|null $search Free-text term matched against the log message.
+     * @param list<string>|null $region Restricts results to the given regions. Accepts comma-separated values (`region=de,ny`) or repeated parameters (`region=de&region=ny`).
+     * @param value-of<\Valicm\BunnyToolkit\Api\MagicContainers\Enum\Sorting>|null $sort Direction applied to every ordering key. Defaults to descending, so the newest entries come first.
+     * @param list<value-of<\Valicm\BunnyToolkit\Api\MagicContainers\Enum\LogLabel>>|null $orderBy Ordered list of labels to sort by. Accepts comma-separated values (`orderBy=container,region`) or repeated parameters (`orderBy=container&orderBy=region`). Results are always ordered by timestamp last, so the sequence acts as a hierarchy above the timestamp ordering. The `sort` direction applies to every key.
+     * @param int|null $limit Maximum number of entries to return.
+     * @param int|null $offset Number of entries to skip before returning results.
+     * @return SearchApplicationLogsResponse
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function getApplicationLogs(string $appId, ?string $from = null, ?string $to = null, ?array $pod = null, ?array $container = null, ?array $source = null, ?string $search = null, ?array $region = null, ?string $sort = null, ?array $orderBy = null, ?int $limit = null, ?int $offset = null): mixed
+    {
+        /** @var SearchApplicationLogsResponse $data */
+        $data = $this->client->json('GET', $this->client->path('/apps/{appId}/logs', ['appId' => $appId]), query: ['from' => $from, 'to' => $to, 'pod' => $pod, 'container' => $container, 'source' => $source, 'search' => $search, 'region' => $region, 'sort' => $sort, 'orderBy' => $orderBy, 'limit' => $limit, 'offset' => $offset]);
+
+        return $data;
+    }
+
+    /**
+     * List application log labels
+     *
+     * `GET /apps/{appId}/logs/labels`
+     *
+     * Scoped API key permission: - `MagicContainers.Logs`
+     *
+     * @param string $appId The application id.
+     * @return ListApplicationLogLabelsResponse
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function listApplicationLogLabels(string $appId): mixed
+    {
+        /** @var ListApplicationLogLabelsResponse $data */
+        $data = $this->client->json('GET', $this->client->path('/apps/{appId}/logs/labels', ['appId' => $appId]));
+
+        return $data;
+    }
+
+    /**
+     * Request Container Exec Session
+     *
+     * `POST /apps/{appId}/exec`
+     *
+     * Returns a WebSocket URL to open an interactive exec session in a running container. Scoped API key permission: - `MagicContainers.Update`
+     *
+     * @param string $appId
+     * @param ExecSessionRequest|null $body
+     * @return ExecSessionResponse
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function requestContainerExecSession(string $appId, ?array $body = null): mixed
+    {
+        /** @var ExecSessionResponse $data */
+        $data = $this->client->json('POST', $this->client->path('/apps/{appId}/exec', ['appId' => $appId]), json: $body === null ? null : (object) $body);
+
+        return $data;
     }
 }

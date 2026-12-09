@@ -31,6 +31,83 @@ final class Metrics
     ) {}
 
     /**
+     * Get metrics for a specific WAF Rule within the specified Shield Zone
+     *
+     * `GET /shield/metrics/shield-zone/{shieldZoneId}/waf-rule/{ruleId}`
+     *
+     * @param int $shieldZoneId The ID of the Shield Zone.
+     * @param string $ruleId The ID of the WAF Rule.
+     * @return GetWafRuleMetricsResponse
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function getWafRuleMetrics(int $shieldZoneId, string $ruleId): mixed
+    {
+        /** @var GetWafRuleMetricsResponse $data */
+        $data = $this->client->json('GET', $this->client->path('/shield/metrics/shield-zone/{shieldZoneId}/waf-rule/{ruleId}', ['shieldZoneId' => $shieldZoneId, 'ruleId' => $ruleId]));
+
+        return $data;
+    }
+
+    /**
+     * Get upload scanning metrics for the specified Shield Zone
+     *
+     * `GET /shield/metrics/shield-zone/{shieldZoneId}/upload-scanning`
+     *
+     * @param int $shieldZoneId The ID of the Shield Zone.
+     * @return GetShieldZoneUploadScanningMetricsResponse
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function getShieldZoneUploadScanningMetrics(int $shieldZoneId): mixed
+    {
+        /** @var GetShieldZoneUploadScanningMetricsResponse $data */
+        $data = $this->client->json('GET', $this->client->path('/shield/metrics/shield-zone/{shieldZoneId}/upload-scanning', ['shieldZoneId' => $shieldZoneId]));
+
+        return $data;
+    }
+
+    /**
+     * Get aggregated rate limit metrics for the specified Shield Zone
+     *
+     * `GET /shield/metrics/rate-limits/{shieldZoneId}`
+     *
+     * @param int $shieldZoneId The ID of the Shield Zone.
+     * @return GetShieldZoneRatelimitMetricsResponse
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function getShieldZoneRateLimitMetrics(int $shieldZoneId): mixed
+    {
+        /** @var GetShieldZoneRatelimitMetricsResponse $data */
+        $data = $this->client->json('GET', $this->client->path('/shield/metrics/rate-limits/{shieldZoneId}', ['shieldZoneId' => $shieldZoneId]));
+
+        return $data;
+    }
+
+    /**
+     * Get detailed metrics for the specified Rate Limit
+     *
+     * `GET /shield/metrics/rate-limit/{id}`
+     *
+     * @param int $id The ID of the Rate limit.
+     * @return GetRatelimitMetricsResponse
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function getRateLimitMetrics(int $id): mixed
+    {
+        /** @var GetRatelimitMetricsResponse $data */
+        $data = $this->client->json('GET', $this->client->path('/shield/metrics/rate-limit/{id}', ['id' => $id]));
+
+        return $data;
+    }
+
+    /**
      * Get the overage breakdown for the specified Shield Zone for a given month, segmented by billing plan changes
      *
      * `GET /shield/metrics/overages/{shieldZoneId}`
@@ -93,64 +170,6 @@ final class Metrics
     }
 
     /**
-     * Get aggregated rate limit metrics for the specified Shield Zone
-     *
-     * `GET /shield/metrics/rate-limits/{shieldZoneId}`
-     *
-     * @param int $shieldZoneId The ID of the Shield Zone.
-     * @return GetShieldZoneRatelimitMetricsResponse
-     *
-     * @throws ApiException When Bunny answers with an error status.
-     * @throws ClientExceptionInterface When the request cannot be sent.
-     */
-    public function getShieldZoneRateLimitMetrics(int $shieldZoneId): mixed
-    {
-        /** @var GetShieldZoneRatelimitMetricsResponse $data */
-        $data = $this->client->json('GET', $this->client->path('/shield/metrics/rate-limits/{shieldZoneId}', ['shieldZoneId' => $shieldZoneId]));
-
-        return $data;
-    }
-
-    /**
-     * Get detailed metrics for the specified Rate Limit
-     *
-     * `GET /shield/metrics/rate-limit/{id}`
-     *
-     * @param int $id The ID of the Rate limit.
-     * @return GetRatelimitMetricsResponse
-     *
-     * @throws ApiException When Bunny answers with an error status.
-     * @throws ClientExceptionInterface When the request cannot be sent.
-     */
-    public function getRateLimitMetrics(int $id): mixed
-    {
-        /** @var GetRatelimitMetricsResponse $data */
-        $data = $this->client->json('GET', $this->client->path('/shield/metrics/rate-limit/{id}', ['id' => $id]));
-
-        return $data;
-    }
-
-    /**
-     * Get metrics for a specific WAF Rule within the specified Shield Zone
-     *
-     * `GET /shield/metrics/shield-zone/{shieldZoneId}/waf-rule/{ruleId}`
-     *
-     * @param int $shieldZoneId The ID of the Shield Zone.
-     * @param string $ruleId The ID of the WAF Rule.
-     * @return GetWafRuleMetricsResponse
-     *
-     * @throws ApiException When Bunny answers with an error status.
-     * @throws ClientExceptionInterface When the request cannot be sent.
-     */
-    public function getWafRuleMetrics(int $shieldZoneId, string $ruleId): mixed
-    {
-        /** @var GetWafRuleMetricsResponse $data */
-        $data = $this->client->json('GET', $this->client->path('/shield/metrics/shield-zone/{shieldZoneId}/waf-rule/{ruleId}', ['shieldZoneId' => $shieldZoneId, 'ruleId' => $ruleId]));
-
-        return $data;
-    }
-
-    /**
      * Get bot detection metrics for the specified Shield Zone
      *
      * `GET /shield/metrics/shield-zone/{shieldZoneId}/bot-detection`
@@ -165,25 +184,6 @@ final class Metrics
     {
         /** @var GetShieldZoneBotDetectionMetricsResponse $data */
         $data = $this->client->json('GET', $this->client->path('/shield/metrics/shield-zone/{shieldZoneId}/bot-detection', ['shieldZoneId' => $shieldZoneId]));
-
-        return $data;
-    }
-
-    /**
-     * Get upload scanning metrics for the specified Shield Zone
-     *
-     * `GET /shield/metrics/shield-zone/{shieldZoneId}/upload-scanning`
-     *
-     * @param int $shieldZoneId The ID of the Shield Zone.
-     * @return GetShieldZoneUploadScanningMetricsResponse
-     *
-     * @throws ApiException When Bunny answers with an error status.
-     * @throws ClientExceptionInterface When the request cannot be sent.
-     */
-    public function getShieldZoneUploadScanningMetrics(int $shieldZoneId): mixed
-    {
-        /** @var GetShieldZoneUploadScanningMetricsResponse $data */
-        $data = $this->client->json('GET', $this->client->path('/shield/metrics/shield-zone/{shieldZoneId}/upload-scanning', ['shieldZoneId' => $shieldZoneId]));
 
         return $data;
     }

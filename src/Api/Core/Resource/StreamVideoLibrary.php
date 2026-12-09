@@ -36,6 +36,8 @@ final class StreamVideoLibrary
      *
      * `POST /videolibrary/{id}/addAllowedReferrer`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $id The ID of the requested Video Library
      * @param AddAllowedReferrerRequestModel $body Request model
      *
@@ -52,6 +54,8 @@ final class StreamVideoLibrary
      *
      * `POST /videolibrary/{id}/addBlockedReferrer`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $id The ID of the requested Video Library
      * @param AddBlockedReferrerRequestModel $body Request model
      *
@@ -67,6 +71,8 @@ final class StreamVideoLibrary
      * List Video Libraries
      *
      * `GET /videolibrary`
+     *
+     * Scoped API key permissions (any one of): - `VideoLibrary.Read` - `VideoLibrary.Update`
      *
      * @param int|null $page
      * @param int|null $perPage
@@ -89,6 +95,8 @@ final class StreamVideoLibrary
      *
      * `POST /videolibrary`
      *
+     * Scoped API key permission: - `VideoLibrary.Create`
+     *
      * @param VideoLibraryCreateModel $body
      * @return VideoLibraryModel
      *
@@ -108,6 +116,8 @@ final class StreamVideoLibrary
      *
      * `PUT /videolibrary/{id}/watermark`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $id The ID of the requested Video Library
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -123,6 +133,8 @@ final class StreamVideoLibrary
      *
      * `DELETE /videolibrary/{id}/watermark`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $id The ID of the requested Video Library
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -137,6 +149,8 @@ final class StreamVideoLibrary
      * Get Video Library
      *
      * `GET /videolibrary/{id}`
+     *
+     * Scoped API key permissions (any one of): - `VideoLibrary.Read` - `VideoLibrary.Update`
      *
      * @param int $id The ID of the Video Library that will be returned
      * @return VideoLibraryModel
@@ -157,6 +171,8 @@ final class StreamVideoLibrary
      *
      * `POST /videolibrary/{id}`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $id The ID of the Video Library to update
      * @param VideoLibraryUpdateModel $body
      * @return VideoLibraryModel
@@ -176,6 +192,8 @@ final class StreamVideoLibrary
      * Delete Video Library
      *
      * `DELETE /videolibrary/{id}`
+     *
+     * Scoped API key permission: - `VideoLibrary.Delete`
      *
      * @param int $id The ID of the Video Library that should be deleted
      *
@@ -210,6 +228,8 @@ final class StreamVideoLibrary
      *
      * `POST /videolibrary/{id}/removeAllowedReferrer`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $id The ID of the requested Video Library
      * @param RemoveAllowedReferrerRequestModel $body Request model
      *
@@ -225,6 +245,8 @@ final class StreamVideoLibrary
      * Remove Blocked Referer
      *
      * `POST /videolibrary/{id}/removeBlockedReferrer`
+     *
+     * Scoped API key permission: - `VideoLibrary.Update`
      *
      * @param int $id The ID of the requested Video Library
      * @param RemoveBlockedReferrerRequestModel $body Request model
@@ -242,6 +264,8 @@ final class StreamVideoLibrary
      *
      * `POST /videolibrary/{id}/resetApiKey`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $id The ID of the video library that should have the API key reset
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -256,6 +280,8 @@ final class StreamVideoLibrary
      * Reset Read Only API Key
      *
      * `POST /videolibrary/{id}/resetReadOnlyApiKey`
+     *
+     * Scoped API key permission: - `VideoLibrary.Update`
      *
      * @param int $id The ID of the video library that should have the read only API key reset
      *
@@ -272,6 +298,8 @@ final class StreamVideoLibrary
      *
      * `POST /videolibrary/{id}/resetWebhookSigningSecret`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $id The ID of the video library that should have the webhook signing secret reset
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -286,6 +314,8 @@ final class StreamVideoLibrary
      * Get Video Library Transcribing Statistics
      *
      * `GET /videolibrary/{id}/transcribing/statistics`
+     *
+     * Scoped API key permission: - `VideoLibrary.Statistics`
      *
      * @param int $id The ID of the video library for which the transcribing statistics will be returned
      * @param string|null $dateFrom (Optional) The start date of the statistics. If no value is passed, the last 14 days will be returned
@@ -308,6 +338,8 @@ final class StreamVideoLibrary
      *
      * `PUT /videolibrary/{id}/live/thumbnail`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $id The ID of the requested Video Library
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -322,6 +354,8 @@ final class StreamVideoLibrary
      * Delete Live Thumbnail
      *
      * `DELETE /videolibrary/{id}/live/thumbnail`
+     *
+     * Scoped API key permission: - `VideoLibrary.Update`
      *
      * @param int $id The ID of the requested Video Library
      *
@@ -338,6 +372,8 @@ final class StreamVideoLibrary
      *
      * `PUT /videolibrary/{id}/live/watermark`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $id The ID of the requested Video Library
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -352,6 +388,8 @@ final class StreamVideoLibrary
      * Delete Live Watermark
      *
      * `DELETE /videolibrary/{id}/live/watermark`
+     *
+     * Scoped API key permission: - `VideoLibrary.Update`
      *
      * @param int $id The ID of the requested Video Library
      *
@@ -368,6 +406,8 @@ final class StreamVideoLibrary
      *
      * `POST /videolibrary/{id}/live/resetAutoCreateStreamKey`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $id The ID of the video library that should have the auto create stream key reset
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -382,6 +422,8 @@ final class StreamVideoLibrary
      * Get Video Library DRM Statistics
      *
      * `GET /videolibrary/{id}/drm/statistics`
+     *
+     * Scoped API key permission: - `VideoLibrary.Statistics`
      *
      * @param int $id The ID of the video library for which the DRM statistics will be returned
      * @param string|null $dateFrom (Optional) The start date of the statistics. If no value is passed, the last 14 days will be returned

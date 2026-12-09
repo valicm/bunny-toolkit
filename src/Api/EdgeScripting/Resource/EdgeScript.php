@@ -30,6 +30,8 @@ final class EdgeScript
      *
      * `GET /compute/script/{id}`
      *
+     * Scoped API key permissions (any one of): - `EdgeScript.Read` - `EdgeScript.Update`
+     *
      * @param int $id The ID of the script that will be returned
      * @return EdgeScriptModel
      *
@@ -48,6 +50,8 @@ final class EdgeScript
      * Update Edge Script
      *
      * `POST /compute/script/{id}`
+     *
+     * Scoped API key permission: - `EdgeScript.Update`
      *
      * @param int $id The ID of the script that will be updated
      * @param UpdateEdgeScriptModel $body The configuration that should be applied to the script
@@ -69,6 +73,8 @@ final class EdgeScript
      *
      * `DELETE /compute/script/{id}`
      *
+     * Scoped API key permission: - `EdgeScript.Delete`
+     *
      * @param int $id The ID of the script that will be deleted.
      * @param bool|null $deleteLinkedPullZones Deletes all pull zones linked to this edge script if true, otherwise changes origin to landing page
      *
@@ -84,6 +90,8 @@ final class EdgeScript
      * Get Edge Script Statistics
      *
      * `GET /compute/script/{id}/statistics`
+     *
+     * Scoped API key permission: - `EdgeScript.Statistics`
      *
      * @param int $id The ID of the Edge Script for which the statistics will be returned
      * @param string|null $dateFrom (Optional) The start date of the statistics. If no value is passed, the last 30 days will be returned
@@ -107,6 +115,8 @@ final class EdgeScript
      * List Edge Scripts
      *
      * `GET /compute/script`
+     *
+     * Scoped API key permissions (any one of): - `EdgeScript.Read` - `EdgeScript.Update`
      *
      * @param list<value-of<\Valicm\BunnyToolkit\Api\EdgeScripting\Enum\EdgeScriptTypes2>>|null $type Filter by edge script type 0 = DNS 1 = CDN 2 = Middleware
      * @param int|null $page
@@ -132,6 +142,8 @@ final class EdgeScript
      *
      * `POST /compute/script`
      *
+     * Scoped API key permission: - `EdgeScript.Create`
+     *
      * @param AddEdgeScriptModel $body
      * @return EdgeScriptModel
      *
@@ -150,6 +162,8 @@ final class EdgeScript
      * Rotate Deployment Key
      *
      * `POST /compute/script/{id}/deploymentKey/rotate`
+     *
+     * Scoped API key permission: - `EdgeScript.Update`
      *
      * @param int $id The ID of the edge script that should have deployment key rotated
      *

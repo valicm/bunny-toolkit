@@ -43,6 +43,8 @@ final class ManageVideos
      *
      * `GET /library/{libraryId}/videos/{videoId}`
      *
+     * Scoped API key permissions (any one of): - `VideoLibrary.Read` - `VideoLibrary.Update`
+     *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
      * @return VideoModel
@@ -62,6 +64,8 @@ final class ManageVideos
      * Upload Video
      *
      * `PUT /library/{libraryId}/videos/{videoId}`
+     *
+     * Scoped API key permissions (any one of): - `VideoLibrary.Create` - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
@@ -94,6 +98,8 @@ final class ManageVideos
      *
      * `POST /library/{libraryId}/videos/{videoId}`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
      * @param UpdateVideoModel $body
@@ -115,7 +121,7 @@ final class ManageVideos
      *
      * `DELETE /library/{libraryId}/videos/{videoId}`
      *
-     * Deletes the video. This cannot be undone. The video stops appearing in lookups right away, but playback may still be possible for some time afterward before access is fully revoked.
+     * Deletes the video. This cannot be undone. The video stops appearing in lookups right away, but playback may still be possible for some time afterward before access is fully revoked. Scoped API key permission: - `VideoLibrary.Delete`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
@@ -137,7 +143,7 @@ final class ManageVideos
      *
      * `GET /library/{libraryId}/videos/{videoId}/heatmap`
      *
-     * Returns the attention heatmap for a specific video, showing relative viewer interest across the timeline. May be unavailable if the feature is disabled or there isn't enough viewing data.
+     * Returns the attention heatmap for a specific video, showing relative viewer interest across the timeline. May be unavailable if the feature is disabled or there isn't enough viewing data. Scoped API key permissions (any one of): - `VideoLibrary.Read` - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
@@ -207,7 +213,7 @@ final class ManageVideos
      *
      * `GET /library/{libraryId}/statistics`
      *
-     * Returns time-series views and watch time, plus country-level aggregates, at the library level or for a specific video. Control the time window with dateFrom/dateTo and the granularity with hourly. Statistics are available for the last 1 year. Basic safeguards prevent spam and bot inflation by de-duplicating sessions and ignoring obviously invalid events.
+     * Returns time-series views and watch time, plus country-level aggregates, at the library level or for a specific video. Control the time window with dateFrom/dateTo and the granularity with hourly. Statistics are available for the last 1 year. Basic safeguards prevent spam and bot inflation by de-duplicating sessions and ignoring obviously invalid events. Scoped API key permission: - `VideoLibrary.Statistics`
      *
      * @param int $libraryId The ID of the video library.
      * @param string|null $dateFrom Optional start of the time range (UTC). If omitted or invalid, the last 30 days are returned. Starts more than 1 year ago are moved to 1 year ago.
@@ -232,7 +238,7 @@ final class ManageVideos
      *
      * `POST /library/{libraryId}/videos/{videoId}/reencode`
      *
-     * Re-encodes the video from its stored original file. Requires the original file to still be present in storage. If the library has transcribing enabled, this also re-queues (and re-bills) transcription.
+     * Re-encodes the video from its stored original file. Requires the original file to still be present in storage. If the library has transcribing enabled, this also re-queues (and re-bills) transcription. Scoped API key permission: - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
@@ -254,7 +260,7 @@ final class ManageVideos
      *
      * `PUT /library/{libraryId}/videos/{videoId}/outputs/{outputCodecId}`
      *
-     * Encodes and adds an additional output codec to an already-encoded video. Requires Premium Encoding to be enabled for the library and the codec to already be enabled for the library, and fails if the original source file is missing or the codec was already processed.
+     * Encodes and adds an additional output codec to an already-encoded video. Requires Premium Encoding to be enabled for the library and the codec to already be enabled for the library, and fails if the original source file is missing or the codec was already processed. Scoped API key permission: - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
@@ -277,7 +283,7 @@ final class ManageVideos
      *
      * `POST /library/{libraryId}/videos/{videoId}/repackage`
      *
-     * Repackages the video from its existing .ts/.m4s segments without re-transcoding, primarily used to apply Enterprise DRM.
+     * Repackages the video from its existing .ts/.m4s segments without re-transcoding, primarily used to apply Enterprise DRM. Scoped API key permission: - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
@@ -300,12 +306,14 @@ final class ManageVideos
      *
      * `GET /library/{libraryId}/videos`
      *
+     * Scoped API key permissions (any one of): - `VideoLibrary.Read` - `VideoLibrary.Update`
+     *
      * @param int $libraryId The ID of the video library.
      * @param int|null $page The page number to return, 1-based; values below 1 are treated as 1.
      * @param int|null $itemsPerPage The number of items to return per page, clamped to a range of 10-1000.
      * @param string|null $search Filters videos by title, case-insensitive substring match.
      * @param string|null $collection Filters videos by collection ID.
-     * @param string|null $orderBy The field to order results by. Possible values: date, title — any other value falls back to date.
+     * @param string|null $orderBy The field to order results by. Possible values: date (newest first), title (A-Z), size (largest first), duration (longest first) — any other value falls back to date. If size or duration ordering is not available for the library, the request returns 400 Bad Request.
      * @return PaginationListOfVideoModel
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -323,6 +331,8 @@ final class ManageVideos
      * Create Video
      *
      * `POST /library/{libraryId}/videos`
+     *
+     * Scoped API key permissions (any one of): - `VideoLibrary.Create` - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param CreateVideoModel $body
@@ -344,7 +354,7 @@ final class ManageVideos
      *
      * `POST /library/{libraryId}/videos/{videoId}/thumbnail`
      *
-     * Sets the video's thumbnail. If thumbnailUrl is omitted, the thumbnail is read from the request body as a raw image upload. If thumbnailUrl is one of thumbnail_1.jpg…thumbnail_5.jpg, an existing auto-generated thumbnail for the video is used instead. Any other value is fetched by the server as a URL, so it must point to a reachable, publicly accessible image.
+     * Sets the video's thumbnail. If thumbnailUrl is omitted, the thumbnail is read from the request body as a raw image upload. If thumbnailUrl is one of thumbnail_1.jpg…thumbnail_5.jpg, an existing auto-generated thumbnail for the video is used instead. Any other value is fetched by the server as a URL, so it must point to a reachable, publicly accessible image. Scoped API key permission: - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
@@ -368,6 +378,8 @@ final class ManageVideos
      *
      * `POST /library/{libraryId}/videos/fetch`
      *
+     * Scoped API key permissions (any one of): - `VideoLibrary.Create` - `VideoLibrary.Update`
+     *
      * @param int $libraryId The ID of the video library.
      * @param string|null $collectionId (Optional) The ID of the collection to put the created video in.
      * @param int|null $thumbnailTime (Optional) Video time in ms to extract the main video thumbnail.
@@ -389,6 +401,8 @@ final class ManageVideos
      * Add Caption
      *
      * `POST /library/{libraryId}/videos/{videoId}/captions/{srclang}`
+     *
+     * Scoped API key permission: - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
@@ -412,6 +426,8 @@ final class ManageVideos
      *
      * `DELETE /library/{libraryId}/videos/{videoId}/captions/{srclang}`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
      * @param string $srclang The srclang shortcode of the caption to delete, e.g. "en".
@@ -433,7 +449,7 @@ final class ManageVideos
      *
      * `POST /library/{libraryId}/videos/{videoId}/transcribe`
      *
-     * Queues transcription for the video, generating captions. By default this is blocked if the video was already auto-transcribed; set force to true to re-queue (and re-bill) transcription anyway.
+     * Queues transcription for the video, generating captions. By default this is blocked if the video was already auto-transcribed; set force to true to re-queue (and re-bill) transcription anyway. Scoped API key permission: - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
@@ -457,7 +473,7 @@ final class ManageVideos
      *
      * `POST /library/{libraryId}/videos/{videoId}/smart`
      *
-     * Queues Smart Actions (title, description, chapters and/or moments generation) for a video that already has captions. This endpoint does not check the video library's Smart Actions setting — requests are accepted, processed and billed for transcription usage even when Smart Actions is disabled for the library. Requires at least one of GenerateTitle, GenerateDescription, GenerateChapters or GenerateMoments, and returns 429 once the library's Smart Actions usage threshold for the video is exceeded.
+     * Queues Smart Actions (title, description, chapters and/or moments generation) for a video that already has captions. This endpoint does not check the video library's Smart Actions setting — requests are accepted, processed and billed for transcription usage even when Smart Actions is disabled for the library. Requires at least one of GenerateTitle, GenerateDescription, GenerateChapters or GenerateMoments, and returns 429 once the library's Smart Actions usage threshold for the video is exceeded. Scoped API key permission: - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
@@ -480,6 +496,8 @@ final class ManageVideos
      *
      * `GET /library/{libraryId}/videos/{videoId}/resolutions`
      *
+     * Scoped API key permissions (any one of): - `VideoLibrary.Read` - `VideoLibrary.Update`
+     *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
      * @return StatusModelOfVideoResolutionsInfoModel
@@ -499,6 +517,8 @@ final class ManageVideos
      * Get video storage size info
      *
      * `GET /library/{libraryId}/videos/{videoId}/storage`
+     *
+     * Scoped API key permissions (any one of): - `VideoLibrary.Read` - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.
@@ -520,7 +540,7 @@ final class ManageVideos
      *
      * `POST /library/{libraryId}/videos/{videoId}/resolutions/cleanup`
      *
-     * Deletes stored resolution files that are no longer configured for the library, or the specific resolutions passed in resolutionsToDelete/allResolutions. This cannot be undone. If the library has 'keep original files' turned off, the original source file is also deleted as part of this cleanup even when deleteOriginal is not set.
+     * Deletes stored resolution files that are no longer configured for the library, or the specific resolutions passed in resolutionsToDelete/allResolutions. This cannot be undone. If the library has 'keep original files' turned off, the original source file is also deleted as part of this cleanup even when deleteOriginal is not set. Scoped API key permission: - `VideoLibrary.Delete`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $videoId The GUID of the video.

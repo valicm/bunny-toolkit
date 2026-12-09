@@ -27,7 +27,7 @@ final class Regions
      *
      * `GET /regions`
      *
-     * Lists all available regions where applications can be deployed, including their anycast support and capacity status. Optionally filter by GPU type and required GPU count.
+     * Lists all available regions where applications can be deployed, including their anycast support and capacity status. Optionally filter by GPU type and required GPU count. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param string|null $gpuType
      * @param int|null $gpuCount
@@ -51,7 +51,7 @@ final class Regions
      *
      * `GET /regions/optimal`
      *
-     * Returns the optimal base region for deployment based on the user's CDN server token location. Optionally filter by GPU type and required GPU count.
+     * Returns the optimal base region for deployment based on the user's CDN server token location. Optionally filter by GPU type and required GPU count. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param string|null $cdnServerToken
      * @param string|null $gpuType

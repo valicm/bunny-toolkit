@@ -131,6 +131,60 @@ final class Waf
     }
 
     /**
+     * Retrieve all available WAF profiles
+     *
+     * `GET /shield/waf/profiles`
+     *
+     * @return GetWafProfilesResponse
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function listWafProfiles(): mixed
+    {
+        /** @var GetWafProfilesResponse $data */
+        $data = $this->client->json('GET', '/shield/waf/profiles');
+
+        return $data;
+    }
+
+    /**
+     * Retrieve all available WAF enum mappings
+     *
+     * `GET /shield/waf/enums`
+     *
+     * @return GetWafEnumsResponse
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function getWafEnumMappings(): mixed
+    {
+        /** @var GetWafEnumsResponse $data */
+        $data = $this->client->json('GET', '/shield/waf/enums');
+
+        return $data;
+    }
+
+    /**
+     * Retrieve the default WAF engine configuration
+     *
+     * `GET /shield/waf/engine-config`
+     *
+     * @return GetWafEngineConfigResponse
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function getWafEngineConfiguration(): mixed
+    {
+        /** @var GetWafEngineConfigResponse $data */
+        $data = $this->client->json('GET', '/shield/waf/engine-config');
+
+        return $data;
+    }
+
+    /**
      * Retrieve custom WAF rules configured for the specified Shield Zone
      *
      * `GET /shield/waf/custom-rules/{shieldZoneId}`
@@ -244,60 +298,6 @@ final class Waf
     {
         /** @var CustomWafRule $data */
         $data = $this->client->json('POST', '/shield/waf/custom-rule', json: (object) $body);
-
-        return $data;
-    }
-
-    /**
-     * Retrieve all available WAF profiles
-     *
-     * `GET /shield/waf/profiles`
-     *
-     * @return GetWafProfilesResponse
-     *
-     * @throws ApiException When Bunny answers with an error status.
-     * @throws ClientExceptionInterface When the request cannot be sent.
-     */
-    public function listWafProfiles(): mixed
-    {
-        /** @var GetWafProfilesResponse $data */
-        $data = $this->client->json('GET', '/shield/waf/profiles');
-
-        return $data;
-    }
-
-    /**
-     * Retrieve all available WAF enum mappings
-     *
-     * `GET /shield/waf/enums`
-     *
-     * @return GetWafEnumsResponse
-     *
-     * @throws ApiException When Bunny answers with an error status.
-     * @throws ClientExceptionInterface When the request cannot be sent.
-     */
-    public function getWafEnumMappings(): mixed
-    {
-        /** @var GetWafEnumsResponse $data */
-        $data = $this->client->json('GET', '/shield/waf/enums');
-
-        return $data;
-    }
-
-    /**
-     * Retrieve the default WAF engine configuration
-     *
-     * `GET /shield/waf/engine-config`
-     *
-     * @return GetWafEngineConfigResponse
-     *
-     * @throws ApiException When Bunny answers with an error status.
-     * @throws ClientExceptionInterface When the request cannot be sent.
-     */
-    public function getWafEngineConfiguration(): mixed
-    {
-        /** @var GetWafEngineConfigResponse $data */
-        $data = $this->client->json('GET', '/shield/waf/engine-config');
 
         return $data;
     }

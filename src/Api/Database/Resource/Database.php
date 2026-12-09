@@ -11,25 +11,24 @@ use Valicm\BunnyToolkit\Http\ApiClient;
 use Valicm\BunnyToolkit\Http\ApiException;
 
 /**
- * A [Database] is part of a [DatabaseGroup].
+ * A database of the account: created, read, updated and deleted here, with its usage and statistics, and the tokens its clients connect with. Where it is hosted, and its primary and replicas, are managed by Bunny.
  *
  * @experimental Outside the backward compatibility promise; may change in any release.
  *
- * @phpstan-import-type CreateDatabasePayload from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type CreateDatabaseResponse from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type DatabaseGroupId from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type ActiveStatsV3Response from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type CreateDatabaseV3Payload from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type CreateDatabaseV3Response from \Valicm\BunnyToolkit\Api\Database\Types
  * @phpstan-import-type DatabaseId from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type DeleteDatabaseResponse from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type ForkDatabasePayload from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type ForkDatabaseResponse from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type GenerateTokenDatabasePayload from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type GenerateTokenDatabaseResponse from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type ListDatabaseResponse from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type ListVersionsDatabaseGroupPayload from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type ListVersionsDatabaseGroupResponse from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type ReadDatabaseResponse from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type RestoreDatabaseResponse from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type RestoreVersionDatabasePayload from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type DeletedDatabaseV3Response from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type GenerateTokenDatabaseV3Payload from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type GenerateTokenDatabaseV3Response from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type ListDatabaseV3Response from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type PageLimit from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type ReadDatabaseV3Response from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type StatsDatabaseV3Response from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type UpdateDatabaseV3Payload from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type UpdateDatabaseV3Response from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type UsageDatabaseV3Response from \Valicm\BunnyToolkit\Api\Database\Types
  */
 final class Database
 {
@@ -40,62 +39,86 @@ final class Database
     /**
      * List
      *
-     * `GET /v1/databases`
+     * `GET /v3/databases`
      *
-     * Returns a list of every databases of the user.
+     * Lists the databases the account owns; a key granted named databases sees those only. ### Permission `Database.Read` on the database collection.
      *
-     * @param DatabaseGroupId|null $groupId Filter by [DatabaseGroupId]
-     * @return ListDatabaseResponse
+     * @param string|null $search Matches names containing it (literal, trimmed); blank is no filter.
+     * @param int $page The page, 1-based.
+     * @param PageLimit|null $perPage Items per page: 1 to 1000, clamped; 50 when absent.
+     * @return ListDatabaseV3Response
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
-    public function list(?string $groupId = null): mixed
+    public function list(int $page, ?string $search = null, ?int $perPage = null): mixed
     {
-        /** @var ListDatabaseResponse $data */
-        $data = $this->client->json('GET', '/v1/databases', query: ['group_id' => $groupId]);
+        /** @var ListDatabaseV3Response $data */
+        $data = $this->client->json('GET', '/v3/databases', query: ['search' => $search, 'page' => $page, 'perPage' => $perPage]);
 
         return $data;
     }
 
     /**
-     * Create Database
+     * Create
      *
-     * `POST /v1/databases`
+     * `POST /v3/databases`
      *
-     * Create a new database in a DatabaseGroup.
+     * Create a new Database for a user ### Permission `Database.Create` on the database collection.
      *
-     * @param CreateDatabasePayload $body
-     * @return CreateDatabaseResponse
+     * @param CreateDatabaseV3Payload $body Request body for `POST /v3/databases`.
+     * @return CreateDatabaseV3Response
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
-    public function createDatabase(array $body): mixed
+    public function create(array $body): mixed
     {
-        /** @var CreateDatabaseResponse $data */
-        $data = $this->client->json('POST', '/v1/databases', json: (object) $body);
+        /** @var CreateDatabaseV3Response $data */
+        $data = $this->client->json('POST', '/v3/databases', json: (object) $body);
 
         return $data;
     }
 
     /**
-     * Read Database
+     * Read
      *
-     * `GET /v1/databases/{db_id}`
+     * `GET /v3/databases/{db_id}`
      *
-     * Returns a database belonging to the user.
+     * Read a Database ### Permission `Database.Read` on the database `db_id` names.
      *
-     * @param DatabaseId $dbId The [DatabaseId]
-     * @return ReadDatabaseResponse
+     * @param DatabaseId $dbId
+     * @return ReadDatabaseV3Response
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
-    public function readDatabase(string $dbId): mixed
+    public function read(string $dbId): mixed
     {
-        /** @var ReadDatabaseResponse $data */
-        $data = $this->client->json('GET', $this->client->path('/v1/databases/{db_id}', ['db_id' => $dbId]));
+        /** @var ReadDatabaseV3Response $data */
+        $data = $this->client->json('GET', $this->client->path('/v3/databases/{db_id}', ['db_id' => $dbId]));
+
+        return $data;
+    }
+
+    /**
+     * Update
+     *
+     * `PATCH /v3/databases/{db_id}`
+     *
+     * Update a Database for the user. ### Permission `Database.Update` on the database `db_id` names.
+     *
+     * @param DatabaseId $dbId The database's id.
+     * @param UpdateDatabaseV3Payload $body
+     * @return UpdateDatabaseV3Response
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function update(string $dbId, array $body): mixed
+    {
+        /** @var UpdateDatabaseV3Response $data */
+        $data = $this->client->json('PATCH', $this->client->path('/v3/databases/{db_id}', ['db_id' => $dbId]), json: (object) $body);
 
         return $data;
     }
@@ -103,86 +126,86 @@ final class Database
     /**
      * Delete Database
      *
-     * `DELETE /v1/databases/{db_id}`
+     * `DELETE /v3/databases/{db_id}`
      *
-     * Delete a database in a DatabaseGroup.
+     * Delete a Database for a user. ### Permission `Database.Delete` on the database `db_id` names.
      *
-     * @param DatabaseId $dbId The [DatabaseId]
-     * @return DeleteDatabaseResponse
+     * @param DatabaseId $dbId The database's id.
+     * @return DeletedDatabaseV3Response
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
     public function deleteDatabase(string $dbId): mixed
     {
-        /** @var DeleteDatabaseResponse $data */
-        $data = $this->client->json('DELETE', $this->client->path('/v1/databases/{db_id}', ['db_id' => $dbId]));
+        /** @var DeletedDatabaseV3Response $data */
+        $data = $this->client->json('DELETE', $this->client->path('/v3/databases/{db_id}', ['db_id' => $dbId]));
 
         return $data;
     }
 
     /**
-     * (preview) List versions
+     * Aggregated Usage
      *
-     * `POST /v1/databases/{db_id}/list_versions`
+     * `GET /v3/databases/{db_id}/usage`
      *
-     * List versions for a Database
+     * Get the aggregated usage for the time period for a Database. ### Permission `Database.Statistics` on the database `db_id` names.
      *
-     * @param DatabaseId $dbId
-     * @param ListVersionsDatabaseGroupPayload $body
-     * @return ListVersionsDatabaseGroupResponse
+     * @param DatabaseId $dbId The database id (`db_`).
+     * @param string $from
+     * @param string $to
+     * @return UsageDatabaseV3Response
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
-    public function previewListVersions(string $dbId, array $body): mixed
+    public function aggregatedUsage(string $dbId, string $from, string $to): mixed
     {
-        /** @var ListVersionsDatabaseGroupResponse $data */
-        $data = $this->client->json('POST', $this->client->path('/v1/databases/{db_id}/list_versions', ['db_id' => $dbId]), json: (object) $body);
+        /** @var UsageDatabaseV3Response $data */
+        $data = $this->client->json('GET', $this->client->path('/v3/databases/{db_id}/usage', ['db_id' => $dbId]), query: ['from' => $from, 'to' => $to]);
 
         return $data;
     }
 
     /**
-     * (preview) Destructive Restore
+     * Active stats
      *
-     * `POST /v1/databases/{db_id}/restore`
+     * `GET /v3/databases/active_usage`
      *
-     * Restore Database generation, this is a destructive restore
+     * Get active stats for Databases. A database is active while it is deployed on the cluster. An idle database is stopped and is not active until its next request starts it again. Suspended databases are not active. ### Permission No permission grants it: the account API key or a JWT only.
      *
-     * @param DatabaseId $dbId
-     * @param RestoreVersionDatabasePayload $body
-     * @return RestoreDatabaseResponse
+     * @return ActiveStatsV3Response
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
-    public function previewDestructiveRestore(string $dbId, array $body): mixed
+    public function activeStats(): mixed
     {
-        /** @var RestoreDatabaseResponse $data */
-        $data = $this->client->json('POST', $this->client->path('/v1/databases/{db_id}/restore', ['db_id' => $dbId]), json: (object) $body);
+        /** @var ActiveStatsV3Response $data */
+        $data = $this->client->json('GET', '/v3/databases/active_usage');
 
         return $data;
     }
 
     /**
-     * (preview) Fork
+     * Statistics
      *
-     * `POST /v1/databases/{db_id}/fork`
+     * `GET /v3/databases/{db_id}/statistics`
      *
-     * Fork database
+     * Get the associated stats for a Database. The buckets are return by the starting hour. ### Permission `Database.Statistics` on the database `db_id` names.
      *
-     * @param DatabaseId $dbId
-     * @param ForkDatabasePayload $body
-     * @return ForkDatabaseResponse
+     * @param DatabaseId $dbId The database's id.
+     * @param string $from
+     * @param string $to
+     * @return StatsDatabaseV3Response
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
-    public function previewFork(string $dbId, array $body): mixed
+    public function statistics(string $dbId, string $from, string $to): mixed
     {
-        /** @var ForkDatabaseResponse $data */
-        $data = $this->client->json('POST', $this->client->path('/v1/databases/{db_id}/fork', ['db_id' => $dbId]), json: (object) $body);
+        /** @var StatsDatabaseV3Response $data */
+        $data = $this->client->json('GET', $this->client->path('/v3/databases/{db_id}/statistics', ['db_id' => $dbId]), query: ['from' => $from, 'to' => $to]);
 
         return $data;
     }
@@ -190,21 +213,21 @@ final class Database
     /**
      * Generate Token
      *
-     * `POST /v1/databases/{db_id}/auth/tokens`
+     * `PUT /v3/databases/{db_id}/auth/generate`
      *
-     * Generate a Database Auth Token
+     * Generate a new token for the whole Database ### Permission `Database.Update` on the database `db_id` names.
      *
-     * @param DatabaseId $dbId The [DatabaseId] in a form of `db_`
-     * @param GenerateTokenDatabasePayload $body
-     * @return GenerateTokenDatabaseResponse
+     * @param DatabaseId $dbId The database id (`db_`).
+     * @param GenerateTokenDatabaseV3Payload $body
+     * @return GenerateTokenDatabaseV3Response
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
     public function generateToken(string $dbId, array $body): mixed
     {
-        /** @var GenerateTokenDatabaseResponse $data */
-        $data = $this->client->json('POST', $this->client->path('/v1/databases/{db_id}/auth/tokens', ['db_id' => $dbId]), json: (object) $body);
+        /** @var GenerateTokenDatabaseV3Response $data */
+        $data = $this->client->json('PUT', $this->client->path('/v3/databases/{db_id}/auth/generate', ['db_id' => $dbId]), json: (object) $body);
 
         return $data;
     }
@@ -212,17 +235,17 @@ final class Database
     /**
      * Invalidate Tokens
      *
-     * `POST /v1/databases/{db_id}/auth/invalidate`
+     * `POST /v3/databases/{db_id}/auth/revoke`
      *
-     * Invalidate Database auth tokens
+     * Invalidates all authorization tokens for the specified group. ### Permission `Database.Update` on the database `db_id` names.
      *
-     * @param DatabaseId $dbId The [DatabaseId] in a form of `db_`
+     * @param DatabaseId $dbId The database's id.
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
     public function invalidateTokens(string $dbId): void
     {
-        $this->client->send('POST', $this->client->path('/v1/databases/{db_id}/auth/invalidate', ['db_id' => $dbId]));
+        $this->client->send('POST', $this->client->path('/v3/databases/{db_id}/auth/revoke', ['db_id' => $dbId]));
     }
 }

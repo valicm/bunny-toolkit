@@ -28,6 +28,8 @@ final class Release
      *
      * `GET /compute/script/{id}/releases/active`
      *
+     * Scoped API key permissions (any one of): - `EdgeScript.Read` - `EdgeScript.Update`
+     *
      * @param int $id The ID of the script for which active release would be returned
      * @return EdgeScriptReleaseModel
      *
@@ -46,6 +48,8 @@ final class Release
      * Get Releases
      *
      * `GET /compute/script/{id}/releases`
+     *
+     * Scoped API key permissions (any one of): - `EdgeScript.Read` - `EdgeScript.Update`
      *
      * @param int $id The ID of the script for which published releases would be returned
      * @param int|null $page
@@ -68,6 +72,8 @@ final class Release
      *
      * `POST /compute/script/{id}/publish`
      *
+     * Scoped API key permission: - `EdgeScript.Update`
+     *
      * @param int $id Publishes the current code as a release
      * @param PublishEdgeScriptModel $body
      *
@@ -83,6 +89,8 @@ final class Release
      * Publish Release
      *
      * `POST /compute/script/{id}/publish/{uuid}`
+     *
+     * Scoped API key permission: - `EdgeScript.Update`
      *
      * @param int $id Publishes the current code as a release
      * @param string $uuid The UUID of the script release that will be published

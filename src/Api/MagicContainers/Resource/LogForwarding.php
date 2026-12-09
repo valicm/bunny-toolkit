@@ -28,7 +28,7 @@ final class LogForwarding
      *
      * `GET /log/forwarding`
      *
-     * Get a list of all log-forwarding configurations for the authenticated user.
+     * Get a list of all log-forwarding configurations for the authenticated user. Scoped API key permissions (any one of): - `MagicContainers.Read` - `MagicContainers.Update`
      *
      * @return ListLogForwardingResponse
      *
@@ -48,7 +48,7 @@ final class LogForwarding
      *
      * `POST /log/forwarding`
      *
-     * Create a new log forwarding configuration.
+     * Create a new log forwarding configuration. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param CreateLogForwardingRequest $body
      * @return LogForwardingConfiguration
@@ -69,7 +69,7 @@ final class LogForwarding
      *
      * `GET /log/forwarding/{appId}`
      *
-     * Get a specific log-forwarding configuration by ID.
+     * Get a specific log-forwarding configuration by ID. Scoped API key permissions (any one of): - `MagicContainers.Read` - `MagicContainers.Update`
      *
      * @param string $appId App ID for log forwarding configuration.
      * @return LogForwardingConfiguration
@@ -90,7 +90,7 @@ final class LogForwarding
      *
      * `PUT /log/forwarding/{appId}`
      *
-     * Update an existing log-forwarding configuration.
+     * Update an existing log-forwarding configuration. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId App ID for log forwarding configuration.
      * @param CreateLogForwardingRequest $body
@@ -112,7 +112,7 @@ final class LogForwarding
      *
      * `DELETE /log/forwarding/{appId}`
      *
-     * Delete a log-forwarding configuration.
+     * Delete a log-forwarding configuration. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId App ID for log forwarding configuration.
      *

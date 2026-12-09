@@ -30,6 +30,8 @@ final class Secret
      *
      * `GET /compute/script/{id}/secrets`
      *
+     * Scoped API key permissions (any one of): - `EdgeScript.Read` - `EdgeScript.Update`
+     *
      * @param int $id The ID of the script to list secrets
      * @return ListEdgeScriptSecretsModel
      *
@@ -48,6 +50,8 @@ final class Secret
      * Upsert Secret
      *
      * `PUT /compute/script/{id}/secrets`
+     *
+     * Scoped API key permission: - `EdgeScript.Update`
      *
      * @param int $id The ID of the script that will have the secret upserted
      * @param EdgeScriptUpsertSecretModel $body The secret that will be upserted
@@ -69,6 +73,8 @@ final class Secret
      *
      * `POST /compute/script/{id}/secrets`
      *
+     * Scoped API key permission: - `EdgeScript.Update`
+     *
      * @param int $id The ID of the script that will have the secret added
      * @param EdgeScriptAddSecretModel $body The secret that will be added
      * @return EdgeScriptSecretModel
@@ -88,6 +94,8 @@ final class Secret
      * Update Secret
      *
      * `POST /compute/script/{id}/secrets/{secretId}`
+     *
+     * Scoped API key permission: - `EdgeScript.Update`
      *
      * @param int $id The ID of the script that will have the secret updated
      * @param int $secretId The ID of the secret that will be updated
@@ -109,6 +117,8 @@ final class Secret
      * Delete Secret
      *
      * `DELETE /compute/script/{id}/secrets/{secretId}`
+     *
+     * Scoped API key permission: - `EdgeScript.Update`
      *
      * @param int $id The ID of the script that contains the secret
      * @param int $secretId The ID of the secret that should be deleted

@@ -29,6 +29,8 @@ final class Statistics
      *
      * `GET /pullzone/{pullZoneId}/optimizer/statistics`
      *
+     * Scoped API key permission: - `PullZone.Statistics`
+     *
      * @param int $pullZoneId Id of Pull Zone
      * @param string|null $dateFrom (Optional) The start date of the statistics. If no value is passed, the last 30 days will be returned.
      * @param string|null $dateTo (Optional) The end date of the statistics. If no value is passed, the last 30 days will be returned.
@@ -50,6 +52,8 @@ final class Statistics
      * Get Origin Shield Queue Statistics
      *
      * `GET /pullzone/{pullZoneId}/originshield/queuestatistics`
+     *
+     * Scoped API key permission: - `PullZone.Statistics`
      *
      * @param int $pullZoneId Id of a Pull Zone
      * @param string|null $dateFrom (Optional) The start date of the statistics. If no value is passed, the last 30 days will be returned.
@@ -73,6 +77,8 @@ final class Statistics
      *
      * `GET /pullzone/{pullZoneId}/safehop/statistics`
      *
+     * Scoped API key permission: - `PullZone.Statistics`
+     *
      * @param int $pullZoneId Id of a Pull Zone
      * @param string|null $dateFrom (Optional) The start date of the statistics. If no value is passed, the last 30 days will be returned.
      * @param string|null $dateTo (Optional) The end date of the statistics. If no value is passed, the last 30 days will be returned.
@@ -95,9 +101,11 @@ final class Statistics
      *
      * `GET /statistics`
      *
+     * Scoped API key permission: - `PullZone.Statistics`
+     *
      * @param string|null $dateFrom (Optional) The start date of the statistics. If no value is passed, the last 30 days will be returned.
      * @param string|null $dateTo (Optional) The end date of the statistics. If no value is passed, the last 30 days will be returned.
-     * @param int|null $pullZone (Optional) If set, the statistics will be only returned for the given Pull Zone
+     * @param int|null $pullZone (Optional) If set, the statistics will be only returned for the given Pull Zone. Scoped API keys need access to all Pull Zones when this is not set.
      * @param int|null $serverZoneId (Optional) If set, the statistics will be only returned for the given region ID
      * @param bool|null $loadErrors (Optional) If set, the respose will contain the non-2xx response
      * @param bool|null $hourly (Optional) If true, the statistics data will be returned in hourly groupping.
@@ -108,7 +116,7 @@ final class Statistics
      * @param bool|null $loadBandwidthUsed Load Bandwidth Used
      * @param bool|null $loadOriginShieldBandwidth Load Origin Shield Bandwidth
      * @param bool|null $loadGeographicTrafficDistribution Load Geographic Traffic Distribution
-     * @param bool|null $loadUserBalanceHistory Load User Balance History
+     * @param bool|null $loadUserBalanceHistory Load User Balance History. For scoped API keys without the Billing.Read permission, the balance history is returned as zeros.
      * @return StatisticsModel
      *
      * @throws ApiException When Bunny answers with an error status.

@@ -18,6 +18,8 @@ namespace Valicm\BunnyToolkit\Api\MagicContainers;
  *     repositorySettings?: RepositorySettings,
  *     autoScaling: AutoscalingSettings2,
  *     regionSettings: UpdateRegionSettingsRequest,
+ *     rollingUpdateFailurePolicy?: value-of<\Valicm\BunnyToolkit\Api\MagicContainers\Enum\RollingUpdateFailurePolicy>,
+ *     deploy?: bool|null,
  *     containerTemplates?: list<ContainerRequest>,
  *     volumes?: list<VolumeRequest>,
  *     gpu?: GpuConfig,
@@ -64,6 +66,14 @@ namespace Valicm\BunnyToolkit\Api\MagicContainers;
  *     autoScaling?: AutoscalingSettings2,
  *     networkSettings?: NetworkLimits,
  *     repositorySettings?: RepositorySettings,
+ *     terminationGracePeriodSeconds?: int,
+ *     rollingUpdateFailurePolicy: value-of<\Valicm\BunnyToolkit\Api\MagicContainers\Enum\RollingUpdateFailurePolicy>,
+ * }
+ * @phpstan-type ApplicationLogRecord array{
+ *     timestamp?: string,
+ *     logId?: string,
+ *     message?: mixed,
+ *     labels?: array<string, string>,
  * }
  * @phpstan-type AutoscalingSettings2 array{
  *     min: int,
@@ -71,6 +81,7 @@ namespace Valicm\BunnyToolkit\Api\MagicContainers;
  * }
  * @phpstan-type CdnEndpointRequest array{
  *     isSslEnabled?: bool,
+ *     containerUsesHttps?: bool|null,
  *     stickySessions?: StickySessionSettings,
  *     pullZoneId?: int|null,
  *     portMappings?: list<ContainerPortMappingRequest>,
@@ -100,6 +111,7 @@ namespace Valicm\BunnyToolkit\Api\MagicContainers;
  *     stickySessions?: EndpointStickySession,
  *     internalIpAddresses?: list<EndpointInternalIp>|null,
  *     publicIpAddresses?: list<EndpointInternalIp>|null,
+ *     containerUsesHttps?: bool|null,
  * }
  * @phpstan-type ContainerEntryPoint array{
  *     command?: string|null,
@@ -247,6 +259,7 @@ namespace Valicm\BunnyToolkit\Api\MagicContainers;
  *     stickySessions?: EndpointStickySession,
  *     internalIpAddresses?: list<EndpointInternalIp>|null,
  *     publicIpAddresses?: list<EndpointInternalIp>|null,
+ *     containerUsesHttps?: bool|null,
  * }
  * @phpstan-type EndpointPortMapping array{
  *     containerPort: int,
@@ -282,6 +295,14 @@ namespace Valicm\BunnyToolkit\Api\MagicContainers;
  *     errors?: list<ValidationError>|null,
  *     id?: string|null,
  * }
+ * @phpstan-type ExecSessionRequest array{
+ *     podName: string,
+ *     containerName: string,
+ * }
+ * @phpstan-type ExecSessionResponse array{
+ *     url?: string,
+ *     token?: string,
+ * }
  * @phpstan-type FindContainerImageRegistryResult array{
  *     registryId: string,
  *     status: value-of<\Valicm\BunnyToolkit\Api\MagicContainers\Enum\FindContainerImageRegistryStatus>,
@@ -310,6 +331,11 @@ namespace Valicm\BunnyToolkit\Api\MagicContainers;
  *     isPublic: bool,
  *     imageTag: string,
  *     imageDigest: string,
+ * }
+ * @phpstan-type GetApplicationLogLabelValuesResponse array{
+ *     items?: list<string>,
+ *     meta?: ListMeta,
+ *     cursor?: string|null,
  * }
  * @phpstan-type GetContainerConfigSuggestionsRequest array{
  *     registryId: string,
@@ -358,6 +384,11 @@ namespace Valicm\BunnyToolkit\Api\MagicContainers;
  * @phpstan-type Int32StatusIndicator array{
  *     indicator?: int,
  *     statusGrade?: value-of<\Valicm\BunnyToolkit\Api\MagicContainers\Enum\Grade>,
+ * }
+ * @phpstan-type ListApplicationLogLabelsResponse array{
+ *     items?: list<string>,
+ *     meta?: ListMeta,
+ *     cursor?: string|null,
  * }
  * @phpstan-type ListApplicationsResponse array{
  *     items?: list<AppListItem>,
@@ -526,6 +557,8 @@ namespace Valicm\BunnyToolkit\Api\MagicContainers;
  *     containerTemplates?: list<ContainerRequest>|null,
  *     volumes?: list<VolumeRequest>|null,
  *     gpu?: GpuConfig,
+ *     rollingUpdateFailurePolicy?: value-of<\Valicm\BunnyToolkit\Api\MagicContainers\Enum\RollingUpdateFailurePolicy>,
+ *     deploy?: bool|null,
  * }
  * @phpstan-type PatchContainerRequest array{
  *     name?: string|null,
@@ -584,11 +617,31 @@ namespace Valicm\BunnyToolkit\Api\MagicContainers;
  * @phpstan-type SaveEndpointResponse array{
  *     id?: string,
  * }
+ * @phpstan-type SearchApplicationLogsMeta array{
+ *     currentItems?: int,
+ *     nextOffset?: int|null,
+ * }
+ * @phpstan-type SearchApplicationLogsResponse array{
+ *     items?: list<ApplicationLogRecord>,
+ *     meta?: SearchApplicationLogsMeta,
+ *     cursor?: string|null,
+ * }
  * @phpstan-type SearchPublicContainerImagesRequest array{
  *     registryId: string,
  *     prefix: string,
  *     size?: int,
  *     page?: int,
+ * }
+ * @phpstan-type SetVolumeMountRequest array{
+ *     containerId: string,
+ *     mountPath: string,
+ * }
+ * @phpstan-type SetVolumeMountsRequest array{
+ *     mounts: list<SetVolumeMountRequest>,
+ * }
+ * @phpstan-type SetVolumeMountsResponse array{
+ *     name?: string,
+ *     mounts?: list<VolumeMountInList>,
  * }
  * @phpstan-type Statistics array{
  *     targetLatencyChart?: array<string, float>,
@@ -707,6 +760,7 @@ namespace Valicm\BunnyToolkit\Api\MagicContainers;
  *     attachedInstancesCount?: int,
  *     containersCount?: int,
  *     volumeInstances?: list<VolumeInstance>,
+ *     mounts?: list<VolumeMountInList>,
  * }
  * @phpstan-type VolumeInstance array{
  *     id?: string,
@@ -717,6 +771,11 @@ namespace Valicm\BunnyToolkit\Api\MagicContainers;
  *     size?: float,
  *     usage?: float,
  *     set?: string,
+ * }
+ * @phpstan-type VolumeMountInList array{
+ *     containerId?: string,
+ *     containerName?: string,
+ *     mountPath?: string,
  * }
  * @phpstan-type VolumeMountRequest array{
  *     name: string,

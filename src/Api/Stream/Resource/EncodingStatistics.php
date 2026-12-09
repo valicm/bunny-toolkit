@@ -26,7 +26,7 @@ final class EncodingStatistics
      *
      * `GET /library/{libraryId}/statistics/encoding`
      *
-     * Returns video encoding seconds for the library, split into premium and free tier. Each includes billable (normalized) and output seconds over time, plus totals by video codec, resolution, and JIT vs standard encoding. Data is available starting 2026-06-15.
+     * Returns video encoding seconds for the library, split into premium and free tier. Each includes billable (normalized) and output seconds over time, plus totals by video codec, resolution, and JIT vs standard encoding. Data is available starting 2026-06-15. Scoped API key permission: - `VideoLibrary.Statistics`
      *
      * @param int $libraryId
      * @param string|null $dateFrom Optional start of the time range (UTC). Defaults to 14 days ago. Data is available starting 2026-06-15.
