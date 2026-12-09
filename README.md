@@ -278,6 +278,10 @@ brings it back, the saved copy is deleted. Enum cases Bunny removes are kept
 the same way, from the lock; a renamed case keeps its old name as a deprecated
 constant pointing at the new case.
 
+An `experimental` API keeps enum cases but no removed operations: they go
+when Bunny drops them, so a kept operation can't hold the name of the one
+Bunny replaced it with.
+
 Never edit `src/Api` by hand; CI fails if it doesn't match `specs/` and
 `generator/api.lock.json`. Fix naming or spec gaps in `generator/config.php`
 instead:
@@ -285,14 +289,18 @@ instead:
 - **`methodNames`:** name a new operation, e.g. `'POST /purge' => 'purgeUrl'`.
   Generation fails when two operations in a resource get the same name.
   Operations already in the lock keep their names (see [Versioning](#versioning)).
+- **`paramNames`:** name a new parameter, e.g. `'GET /{scriptId}' =>
+  ['query:Type' => 'typeLabel']` where `type` is taken by another parameter.
 - **`baseUrl`:** the API's base URL, for a spec that lists no servers (the
-  Logging API's).
+  Logging API's). An operation whose path declares its own server, like Edge
+  Script logs on `scripting-logging.bunny.net`, is sent there.
 - **`responseKinds`:** declare a response body the spec leaves out (the
   storage download is one).
 - **`responseSchemas`:** name the component schema of a JSON response the
   spec leaves out (`addPullZone()` returns the new zone).
 - **`slashParams`:** path parameters that may contain `/`.
 - **`experimental`:** leave an API out of the backward compatibility promise.
+  Operations Bunny removes from its spec aren't kept.
 
 The specs come from the same URLs Bunny CDN's own CLI uses. The Partner
 Portal spec, which the CLI doesn't read, is the one Bunny CDN's docs index
@@ -338,7 +346,8 @@ parameter names, parameter order and return type, and each enum's cases.
 - New optional parameters go at the end of the signature.
 - A parameter Bunny makes optional stays required, so positional calls keep
   working.
-- Operations and enum cases Bunny removes are kept, marked `@deprecated`.
+- Operations and enum cases Bunny removes are kept, marked `@deprecated`
+  (operations not in an `experimental` API).
 - It prints what changed against the lock and the release that needs, and
   writes nothing when a change breaks callers.
 

@@ -146,6 +146,7 @@ final class ApiClient
     /**
      * Builds a request without sending it, for sendAll().
      *
+     * @param string $path Path under the base URL, or an absolute URL for an endpoint on another host.
      * @param array<string, mixed> $query Null values are left out; lists repeat the key.
      * @param array<string, mixed> $headers Null values are left out.
      * @param mixed $json Body to send as JSON. Pass an object for a JSON object, so an empty one isn't sent as [].
@@ -153,7 +154,7 @@ final class ApiClient
      */
     public function createRequest(string $method, string $path, array $query = [], array $headers = [], mixed $json = null, StreamInterface|string|null $raw = null): RequestInterface
     {
-        $url = $this->baseUrl . $path;
+        $url = preg_match('#^https?://#i', $path) === 1 ? $path : $this->baseUrl . $path;
         $queryString = self::queryString($query);
         if ($queryString !== '') {
             $url .= '?' . $queryString;

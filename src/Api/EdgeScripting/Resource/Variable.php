@@ -29,6 +29,8 @@ final class Variable
      *
      * `POST /compute/script/{id}/variables/add`
      *
+     * Scoped API key permission: - `EdgeScript.Update`
+     *
      * @param int $id The ID of the script that will be updated
      * @param AddEdgeScriptVariableModel $body The variable that will be added
      * @return EdgeScriptVariableModel
@@ -49,6 +51,8 @@ final class Variable
      *
      * `GET /compute/script/{id}/variables/{variableId}`
      *
+     * Scoped API key permissions (any one of): - `EdgeScript.Read` - `EdgeScript.Update`
+     *
      * @param int $id The ID of the script that contains the variable
      * @param int $variableId The ID of the Environment Variable that should be returned
      * @return EdgeScriptVariableModel
@@ -68,6 +72,8 @@ final class Variable
      * Update Variable
      *
      * `POST /compute/script/{id}/variables/{variableId}`
+     *
+     * Scoped API key permission: - `EdgeScript.Update`
      *
      * @param int $id The ID of the script that contains the variable
      * @param int $variableId The ID of the Environment Variable that will be updated
@@ -90,6 +96,8 @@ final class Variable
      *
      * `DELETE /compute/script/{id}/variables/{variableId}`
      *
+     * Scoped API key permission: - `EdgeScript.Update`
+     *
      * @param int $id The ID of the script that contains the Environment Variable
      * @param int $variableId The ID of the Environment Variable that should be deleted
      *
@@ -105,6 +113,8 @@ final class Variable
      * Upsert Variable
      *
      * `PUT /compute/script/{id}/variables`
+     *
+     * Scoped API key permission: - `EdgeScript.Update`
      *
      * @param int $id The ID of the script which will have the variable upserted
      * @param UpsertEdgeScriptVariableModel $body The variable that will be upserted

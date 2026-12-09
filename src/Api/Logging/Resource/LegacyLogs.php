@@ -33,12 +33,13 @@ final class LegacyLogs
      * @param string|null $status
      * @param string|null $search
      * @param bool|null $download
+     * @param string|null $timezone
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
-    public function getDailyLog(string $date, int $pullZoneId, ?int $start = null, ?int $end = null, ?string $sort = null, ?string $status = null, ?string $search = null, ?bool $download = null): StreamInterface
+    public function getDailyLog(string $date, int $pullZoneId, ?int $start = null, ?int $end = null, ?string $sort = null, ?string $status = null, ?string $search = null, ?bool $download = null, ?string $timezone = null): StreamInterface
     {
-        return $this->client->stream('GET', $this->client->path('/{date}/{pullZoneId}.log', ['date' => $date, 'pullZoneId' => $pullZoneId]), query: ['start' => $start, 'end' => $end, 'sort' => $sort, 'status' => $status, 'search' => $search, 'download' => $download]);
+        return $this->client->stream('GET', $this->client->path('/{date}/{pullZoneId}.log', ['date' => $date, 'pullZoneId' => $pullZoneId]), query: ['start' => $start, 'end' => $end, 'sort' => $sort, 'status' => $status, 'search' => $search, 'download' => $download, 'timezone' => $timezone]);
     }
 }

@@ -15,12 +15,11 @@ use Valicm\BunnyToolkit\Http\ApiException;
  *
  * @experimental Outside the backward compatibility promise; may change in any release.
  *
- * @phpstan-import-type CDNServerToken from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type CDNServerToken2 from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type LimitsResponse from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type ListConfigAPIResponse from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type OptimalConfigAPIResponse from \Valicm\BunnyToolkit\Api\Database\Types
- * @phpstan-import-type OptimalSingleConfigAPIResponse from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type CDNServerTokenV3 from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type LimitsV3Response from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type ListConfigV3Response from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type OptimalConfigV3Response from \Valicm\BunnyToolkit\Api\Database\Types
+ * @phpstan-import-type OptimalSingleConfigV3Response from \Valicm\BunnyToolkit\Api\Database\Types
  */
 final class Configuration
 {
@@ -31,19 +30,19 @@ final class Configuration
     /**
      * List
      *
-     * `GET /v1/config`
+     * `GET /v3/config`
      *
-     * List the configuration for the current environment
+     * List the configuration for the current environment ### Permission No permission grants it: the account API key or a JWT only.
      *
-     * @return ListConfigAPIResponse
+     * @return ListConfigV3Response
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
     public function list(): mixed
     {
-        /** @var ListConfigAPIResponse $data */
-        $data = $this->client->json('GET', '/v1/config');
+        /** @var ListConfigV3Response $data */
+        $data = $this->client->json('GET', '/v3/config');
 
         return $data;
     }
@@ -51,20 +50,20 @@ final class Configuration
     /**
      * Optimal
      *
-     * `GET /v1/config/optimal`
+     * `GET /v3/config/optimal`
      *
-     * Get the optimal configuration for setting up a database based on your location.
+     * Get the optimal configuration for setting up a database based on your location. ### Permission No permission grants it: the account API key or a JWT only.
      *
-     * @param CDNServerToken $cdnServerToken
-     * @return OptimalConfigAPIResponse
+     * @param CDNServerTokenV3 $cdnServerToken The CDN server token, `--`.
+     * @return OptimalConfigV3Response
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
     public function optimal(string $cdnServerToken): mixed
     {
-        /** @var OptimalConfigAPIResponse $data */
-        $data = $this->client->json('GET', '/v1/config/optimal', query: ['cdn_server_token' => $cdnServerToken]);
+        /** @var OptimalConfigV3Response $data */
+        $data = $this->client->json('GET', '/v3/config/optimal', query: ['cdnServerToken' => $cdnServerToken]);
 
         return $data;
     }
@@ -72,20 +71,20 @@ final class Configuration
     /**
      * Optimal Single Region
      *
-     * `GET /v1/config/optimal_single`
+     * `GET /v3/config/optimal_single`
      *
-     * Get the optimal configuration for setting up a database based on your location for single region deployement
+     * Get the optimal configuration for setting up a database based on your location for single region deployment ### Permission No permission grants it: the account API key or a JWT only.
      *
-     * @param CDNServerToken2 $cdnServerToken
-     * @return OptimalSingleConfigAPIResponse
+     * @param CDNServerTokenV3 $cdnServerToken The CDN server token, `--`.
+     * @return OptimalSingleConfigV3Response
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
     public function optimalSingleRegion(string $cdnServerToken): mixed
     {
-        /** @var OptimalSingleConfigAPIResponse $data */
-        $data = $this->client->json('GET', '/v1/config/optimal_single', query: ['cdn_server_token' => $cdnServerToken]);
+        /** @var OptimalSingleConfigV3Response $data */
+        $data = $this->client->json('GET', '/v3/config/optimal_single', query: ['cdnServerToken' => $cdnServerToken]);
 
         return $data;
     }
@@ -93,19 +92,19 @@ final class Configuration
     /**
      * Get Limits
      *
-     * `GET /v1/config/limits`
+     * `GET /v3/config/limits`
      *
-     * Get current account limits and usage
+     * Get current account limits and usage ### Permission No permission grants it: the account API key or a JWT only.
      *
-     * @return LimitsResponse
+     * @return LimitsV3Response
      *
      * @throws ApiException When Bunny answers with an error status.
      * @throws ClientExceptionInterface When the request cannot be sent.
      */
     public function getLimits(): mixed
     {
-        /** @var LimitsResponse $data */
-        $data = $this->client->json('GET', '/v1/config/limits');
+        /** @var LimitsV3Response $data */
+        $data = $this->client->json('GET', '/v3/config/limits');
 
         return $data;
     }

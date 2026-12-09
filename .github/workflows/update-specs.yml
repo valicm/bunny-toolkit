@@ -40,7 +40,11 @@ jobs:
       - uses: ramsey/composer-install@v3
 
       - name: Download the specs
-        run: composer update-specs
+        # The output goes in the pull request too: it lists the operations kept
+        # because Bunny removed them.
+        run: |
+          set -o pipefail
+          composer update-specs 2>&1 | tee update-specs.txt
 
       - name: Regenerate the client
         id: generate
@@ -69,6 +73,14 @@ jobs:
               echo "**\`composer generate\` failed**, so \`src/Api\` is not regenerated: see below. A change that breaks callers waits for the next major version."
               echo
             fi
+            echo '`composer update-specs`:'
+            echo
+            echo '```'
+            cat update-specs.txt
+            echo '```'
+            echo
+            echo '`composer generate`:'
+            echo
             echo '```'
             cat generate.txt
             echo '```'

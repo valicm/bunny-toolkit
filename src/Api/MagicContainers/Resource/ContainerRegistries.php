@@ -45,7 +45,7 @@ final class ContainerRegistries
      *
      * `GET /registries`
      *
-     * Lists all container registries configured for the authenticated user.
+     * Lists all container registries configured for the authenticated user. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @return ListContainerRegistriesResponse
      *
@@ -65,7 +65,7 @@ final class ContainerRegistries
      *
      * `POST /registries`
      *
-     * Add a container registry for user.
+     * Add a container registry for user. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param ContainerRegistryRequest|null $body
      * @return SaveContainerRegistryResult
@@ -86,7 +86,7 @@ final class ContainerRegistries
      *
      * `POST /registries/public-images/search`
      *
-     * Searches for public container images in a registry by prefix.
+     * Searches for public container images in a registry by prefix. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param SearchPublicContainerImagesRequest|null $body
      * @return list<ContainerImage>
@@ -107,7 +107,7 @@ final class ContainerRegistries
      *
      * `POST /registries/images`
      *
-     * Lists all container images available in a private registry.
+     * Lists all container images available in a private registry. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param ListContainerImagesRequest|null $body
      * @return list<ContainerImage>
@@ -128,7 +128,7 @@ final class ContainerRegistries
      *
      * `GET /registries/{registryId}`
      *
-     * Retrieves a specific container registry by its ID.
+     * Retrieves a specific container registry by its ID. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param int $registryId
      * @return ContainerRegistry
@@ -149,7 +149,7 @@ final class ContainerRegistries
      *
      * `PUT /registries/{registryId}`
      *
-     * Updates an existing container registry configuration including credentials.
+     * Updates an existing container registry configuration including credentials. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param int $registryId
      * @param ContainerRegistryRequest|null $body
@@ -171,7 +171,7 @@ final class ContainerRegistries
      *
      * `DELETE /registries/{registryId}`
      *
-     * Deletes a container registry. Returns an error if the registry is currently in use by any applications.
+     * Deletes a container registry. Returns an error if the registry is currently in use by any applications. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param int $registryId
      * @return RemoveContainerRegistryResult
@@ -192,7 +192,7 @@ final class ContainerRegistries
      *
      * `POST /registries/tags`
      *
-     * Lists all available tags for a specific container image.
+     * Lists all available tags for a specific container image. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param ListContainerImageTagsRequest|null $body
      * @return list<ContainerImageTag>
@@ -213,7 +213,7 @@ final class ContainerRegistries
      *
      * `POST /registries/tags/paged`
      *
-     * Lists one page of the tags of a container image, in the order the registry returns them (newest first for Docker Hub images whose tags the registry can't list in time). The response cursor is the cursor of the next page; it is empty on the last page.
+     * Lists one page of the tags of a container image, in the order the registry returns them (newest first for Docker Hub images whose tags the registry can't list in time). The response cursor is the cursor of the next page; it is empty on the last page. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param ListContainerImageTagsPageRequest|null $body
      * @return ListContainerImageTagsPageResponse
@@ -234,7 +234,7 @@ final class ContainerRegistries
      *
      * `POST /registries/image-config`
      *
-     * Retrieves endpoint and volume suggestions for a container image from a registry.
+     * Retrieves endpoint and volume suggestions for a container image from a registry. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param ListContainerImageExposedPortsRequest|null $body
      * @return ImageConfig
@@ -255,7 +255,7 @@ final class ContainerRegistries
      *
      * `POST /registries/digest`
      *
-     * Retrieves the digest information for a specific container image tag.
+     * Retrieves the digest information for a specific container image tag. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param GetContainerImageDigestByTagRequest|null $body
      * @return ImageTagInfo
@@ -276,7 +276,7 @@ final class ContainerRegistries
      *
      * `POST /registries/config-suggestions`
      *
-     * Gets recommended configuration for a container image including endpoint configurations and environment variables.
+     * Gets recommended configuration for a container image including endpoint configurations and environment variables. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param GetContainerConfigSuggestionsRequest|null $body
      * @return ContainerConfigSuggestions
@@ -297,7 +297,7 @@ final class ContainerRegistries
      *
      * `POST /registries/images/find`
      *
-     * Parses an image reference like "ghcr.io/owner/app:v1" or "owner/app" and checks whether the image tag exists in the selected registries of the user (only those of the reference's host when it has one). A reference without a tag finds nothing, not even "latest": the image's tags are suggested instead. Returns every registry that has the image tag with its id, hostname, the image namespace, name, tag and digest, and how each searched registry answered: found, not found, unauthorized (its credentials are refused) or unavailable. When none has it, suggests the image's tags from the registries that have the image, and images with a similar name.
+     * Parses an image reference like "ghcr.io/owner/app:v1" or "owner/app" and checks whether the image tag exists in the selected registries of the user (only those of the reference's host when it has one). A reference without a tag finds nothing, not even "latest": the image's tags are suggested instead. Returns every registry that has the image tag with its id, hostname, the image namespace, name, tag and digest, and how each searched registry answered: found, not found, unauthorized (its credentials are refused) or unavailable. When none has it, suggests the image's tags from the registries that have the image, and images with a similar name. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param FindContainerImageRequest|null $body
      * @return FindContainerImageResponse

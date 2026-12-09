@@ -28,7 +28,7 @@ final class Billing
      *
      * `GET /billing`
      *
-     * Get the billing status details
+     * Get the billing status details Scoped API key permission: - `Billing.Read`
      *
      * @return BillingModel
      *
@@ -48,6 +48,8 @@ final class Billing
      *
      * `GET /billing/payment-request-invoice/{id}/pdf`
      *
+     * Scoped API key permission: - `Billing.Read`
+     *
      * @param int $id
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -62,6 +64,8 @@ final class Billing
      * Get Pending Payment Requests
      *
      * `GET /billing/payment-requests`
+     *
+     * Scoped API key permission: - `Billing.Read`
      *
      * @return list<PaymentRequestModel>
      *
@@ -81,6 +85,8 @@ final class Billing
      *
      * `GET /billing/summary/{billingRecordId}/pdf`
      *
+     * Scoped API key permission: - `Billing.Read`
+     *
      * @param int $billingRecordId
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -95,6 +101,8 @@ final class Billing
      * Get Billing Summary
      *
      * `GET /billing/summary`
+     *
+     * Scoped API key permission: - `Billing.Read`
      *
      * @return list<BillingSummaryItem>
      *

@@ -8,6 +8,8 @@ namespace Valicm\BunnyToolkit\Api\Database\Enum;
 
 /**
  * Authorization values in the bunny.net Database API.
+ *
+ * @deprecated Removed from the bunny.net spec; kept until the next major version.
  */
 enum Authorization: string
 {

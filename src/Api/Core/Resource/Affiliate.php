@@ -26,6 +26,8 @@ final class Affiliate
      *
      * `GET /billing/affiliate`
      *
+     * Scoped API key permission: - `Billing.Read`
+     *
      * @return BillingAffiliateDetailsModel
      *
      * @throws ApiException When Bunny answers with an error status.

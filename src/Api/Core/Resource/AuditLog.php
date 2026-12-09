@@ -26,6 +26,8 @@ final class AuditLog
      *
      * `GET /user/audit/{date}`
      *
+     * Scoped API key permission: - `AuditLog.Read`
+     *
      * @param string $date
      * @param list<string>|null $product
      * @param list<string>|null $resourceType

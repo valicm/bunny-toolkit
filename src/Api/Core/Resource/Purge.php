@@ -24,6 +24,8 @@ final class Purge
      *
      * `POST /purge`
      *
+     * Scoped API key permissions (any one of): - `PullZone.Update` - `PullZone.Purge`
+     *
      * @param string $url The URL that will be purged from cache.
      * @param bool|null $async (Optional) Determines if the call should wait for the purge logic to complete
      * @param bool|null $exactPath (Optional) When true and the URL ends with '/', purges only the exact path without adding a wildcard suffix. Only applies when the pull zone has IgnoreQueryStrings disabled.

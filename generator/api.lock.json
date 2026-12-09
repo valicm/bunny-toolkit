@@ -1,6 +1,13 @@
 {
     "Core": {
         "operations": {
+            "DELETE /apikey/scoped/{id}": {
+                "method": "ScopedApiKeys::deleteScopedApiKey",
+                "params": {
+                    "path:id": "string $id"
+                },
+                "returns": "void"
+            },
             "DELETE /dnszone/{id}": {
                 "method": "DnsZone::deleteDnsZone",
                 "params": {
@@ -70,6 +77,14 @@
                 },
                 "returns": "void"
             },
+            "DELETE /pullzone/{id}/tags": {
+                "method": "PullZone::removePullZoneTags",
+                "params": {
+                    "path:id": "int $id",
+                    "query:keys": "?array $keys = null"
+                },
+                "returns": "mixed"
+            },
             "DELETE /pullzone/{pullZoneId}/edgerules/{edgeRuleId}": {
                 "method": "PullZone::deleteEdgeRule",
                 "params": {
@@ -119,6 +134,26 @@
                 "params": {
                     "query:page": "?int $page = null",
                     "query:perPage": "?int $perPage = null"
+                },
+                "returns": "mixed"
+            },
+            "GET /apikey/scoped": {
+                "method": "ScopedApiKeys::listScopedApiKeys",
+                "params": {
+                    "query:page": "?int $page = null",
+                    "query:perPage": "?int $perPage = null"
+                },
+                "returns": "mixed"
+            },
+            "GET /apikey/scoped/permissions": {
+                "method": "ScopedApiKeys::getScopedApiKeyPermissions",
+                "params": [],
+                "returns": "mixed"
+            },
+            "GET /apikey/scoped/{id}": {
+                "method": "ScopedApiKeys::getScopedApiKey",
+                "params": {
+                    "path:id": "string $id"
                 },
                 "returns": "mixed"
             },
@@ -288,11 +323,28 @@
                 },
                 "returns": "void"
             },
+            "GET /pullzone/tags": {
+                "method": "PullZone::listTagsAcrossPullZones",
+                "params": {
+                    "query:key": "?string $key = null",
+                    "query:value": "?string $value = null",
+                    "query:page": "?int $page = null",
+                    "query:perPage": "?int $perPage = null"
+                },
+                "returns": "mixed"
+            },
             "GET /pullzone/{id}": {
                 "method": "PullZone::getPullZone",
                 "params": {
                     "path:id": "int $id",
                     "query:includeCertificate": "?bool $includeCertificate = null"
+                },
+                "returns": "mixed"
+            },
+            "GET /pullzone/{id}/tags": {
+                "method": "PullZone::listPullZoneTags",
+                "params": {
+                    "path:id": "int $id"
                 },
                 "returns": "mixed"
             },
@@ -460,6 +512,21 @@
                     "path:id": "int $id",
                     "query:dateFrom": "?string $dateFrom = null",
                     "query:dateTo": "?string $dateTo = null"
+                },
+                "returns": "mixed"
+            },
+            "POST /apikey/scoped": {
+                "method": "ScopedApiKeys::createScopedApiKey",
+                "params": {
+                    "body": "array $body"
+                },
+                "returns": "mixed"
+            },
+            "POST /apikey/scoped/{id}/copy": {
+                "method": "ScopedApiKeys::copyScopedApiKey",
+                "params": {
+                    "path:id": "string $id",
+                    "body": "array $body"
                 },
                 "returns": "mixed"
             },
@@ -711,6 +778,14 @@
                     "body": "array $body"
                 },
                 "returns": "void"
+            },
+            "POST /pullzone/{id}/tags": {
+                "method": "PullZone::addPullZoneTags",
+                "params": {
+                    "path:id": "int $id",
+                    "body": "array $body"
+                },
+                "returns": "mixed"
             },
             "POST /pullzone/{id}/updatePrivateKeyType": {
                 "method": "PullZone::changeHostnamePrivateKeyType",
@@ -1277,120 +1352,60 @@
     },
     "Database": {
         "operations": {
-            "DELETE /v1/databases/{db_id}": {
+            "DELETE /v3/databases/{db_id}": {
                 "method": "Database::deleteDatabase",
                 "params": {
                     "path:db_id": "string $dbId"
                 },
                 "returns": "mixed"
             },
-            "DELETE /v1/groups/{group_id}": {
-                "method": "DatabaseGroup::deleteGroup",
-                "params": {
-                    "path:group_id": "string $groupId"
-                },
-                "returns": "mixed"
-            },
-            "DELETE /v2/databases/{db_id}": {
-                "method": "DatabaseV2::deleteDatabase",
-                "params": {
-                    "path:db_id": "string $dbId"
-                },
-                "returns": "mixed"
-            },
-            "GET /v1/config": {
+            "GET /v3/config": {
                 "method": "Configuration::list",
                 "params": [],
                 "returns": "mixed"
             },
-            "GET /v1/config/limits": {
+            "GET /v3/config/limits": {
                 "method": "Configuration::getLimits",
                 "params": [],
                 "returns": "mixed"
             },
-            "GET /v1/config/optimal": {
+            "GET /v3/config/optimal": {
                 "method": "Configuration::optimal",
                 "params": {
-                    "query:cdn_server_token": "string $cdnServerToken"
+                    "query:cdnServerToken": "string $cdnServerToken"
                 },
                 "returns": "mixed"
             },
-            "GET /v1/config/optimal_single": {
+            "GET /v3/config/optimal_single": {
                 "method": "Configuration::optimalSingleRegion",
                 "params": {
-                    "query:cdn_server_token": "string $cdnServerToken"
+                    "query:cdnServerToken": "string $cdnServerToken"
                 },
                 "returns": "mixed"
             },
-            "GET /v1/databases": {
+            "GET /v3/databases": {
                 "method": "Database::list",
-                "params": {
-                    "query:group_id": "?string $groupId = null"
-                },
-                "returns": "mixed"
-            },
-            "GET /v1/databases/{db_id}": {
-                "method": "Database::readDatabase",
-                "params": {
-                    "path:db_id": "string $dbId"
-                },
-                "returns": "mixed"
-            },
-            "GET /v1/groups": {
-                "method": "DatabaseGroup::list",
-                "params": {
-                    "query:search": "?string $search = null"
-                },
-                "returns": "mixed"
-            },
-            "GET /v1/groups/{group_id}": {
-                "method": "DatabaseGroup::read",
-                "params": {
-                    "path:group_id": "string $groupId"
-                },
-                "returns": "mixed"
-            },
-            "GET /v1/groups/{group_id}/aggregated_usage": {
-                "method": "DatabaseGroup::aggregatedUsage",
-                "params": {
-                    "path:group_id": "string $groupId",
-                    "query:from": "string $from",
-                    "query:to": "string $to"
-                },
-                "returns": "mixed"
-            },
-            "GET /v1/groups/{group_id}/stats": {
-                "method": "DatabaseGroup::statistics",
-                "params": {
-                    "path:group_id": "string $groupId",
-                    "query:from": "string $from",
-                    "query:to": "string $to"
-                },
-                "returns": "mixed"
-            },
-            "GET /v2/databases": {
-                "method": "DatabaseV2::list",
                 "params": {
                     "query:page": "int $page",
                     "query:search": "?string $search = null",
-                    "query:per_page": "?int $perPage = null"
+                    "query:perPage": "?int $perPage = null"
                 },
                 "returns": "mixed"
             },
-            "GET /v2/databases/active_usage": {
-                "method": "DatabaseV2::activeStats",
+            "GET /v3/databases/active_usage": {
+                "method": "Database::activeStats",
                 "params": [],
                 "returns": "mixed"
             },
-            "GET /v2/databases/{db_id}": {
-                "method": "DatabaseV2::read",
+            "GET /v3/databases/{db_id}": {
+                "method": "Database::read",
                 "params": {
                     "path:db_id": "string $dbId"
                 },
                 "returns": "mixed"
             },
-            "GET /v2/databases/{db_id}/statistics": {
-                "method": "DatabaseV2::statistics",
+            "GET /v3/databases/{db_id}/statistics": {
+                "method": "Database::statistics",
                 "params": {
                     "path:db_id": "string $dbId",
                     "query:from": "string $from",
@@ -1398,8 +1413,8 @@
                 },
                 "returns": "mixed"
             },
-            "GET /v2/databases/{db_id}/usage": {
-                "method": "DatabaseV2::aggregatedUsage",
+            "GET /v3/databases/{db_id}/usage": {
+                "method": "Database::aggregatedUsage",
                 "params": {
                     "path:db_id": "string $dbId",
                     "query:from": "string $from",
@@ -1407,120 +1422,37 @@
                 },
                 "returns": "mixed"
             },
-            "PATCH /v1/groups/{group_id}": {
-                "method": "DatabaseGroup::update",
-                "params": {
-                    "path:group_id": "string $groupId",
-                    "body": "array $body"
-                },
-                "returns": "mixed"
-            },
-            "PATCH /v2/databases/{db_id}": {
-                "method": "DatabaseV2::update",
+            "PATCH /v3/databases/{db_id}": {
+                "method": "Database::update",
                 "params": {
                     "path:db_id": "string $dbId",
                     "body": "array $body"
                 },
                 "returns": "mixed"
             },
-            "POST /v1/databases": {
-                "method": "Database::createDatabase",
+            "POST /v3/databases": {
+                "method": "Database::create",
                 "params": {
                     "body": "array $body"
                 },
                 "returns": "mixed"
             },
-            "POST /v1/databases/{db_id}/auth/invalidate": {
+            "POST /v3/databases/{db_id}/auth/revoke": {
                 "method": "Database::invalidateTokens",
                 "params": {
                     "path:db_id": "string $dbId"
                 },
                 "returns": "void"
             },
-            "POST /v1/databases/{db_id}/auth/tokens": {
+            "POST /v3/live/live_db": {
+                "method": "LiveMetrics::liveMetricsOfDatabases",
+                "params": {
+                    "body": "array $body"
+                },
+                "returns": "mixed"
+            },
+            "PUT /v3/databases/{db_id}/auth/generate": {
                 "method": "Database::generateToken",
-                "params": {
-                    "path:db_id": "string $dbId",
-                    "body": "array $body"
-                },
-                "returns": "mixed"
-            },
-            "POST /v1/databases/{db_id}/fork": {
-                "method": "Database::previewFork",
-                "params": {
-                    "path:db_id": "string $dbId",
-                    "body": "array $body"
-                },
-                "returns": "mixed"
-            },
-            "POST /v1/databases/{db_id}/list_versions": {
-                "method": "Database::previewListVersions",
-                "params": {
-                    "path:db_id": "string $dbId",
-                    "body": "array $body"
-                },
-                "returns": "mixed"
-            },
-            "POST /v1/databases/{db_id}/restore": {
-                "method": "Database::previewDestructiveRestore",
-                "params": {
-                    "path:db_id": "string $dbId",
-                    "body": "array $body"
-                },
-                "returns": "mixed"
-            },
-            "POST /v1/groups": {
-                "method": "DatabaseGroup::create",
-                "params": {
-                    "body": "array $body"
-                },
-                "returns": "mixed"
-            },
-            "POST /v1/groups/{group_id}/auth/generate": {
-                "method": "DatabaseGroup::generateToken",
-                "params": {
-                    "path:group_id": "string $groupId",
-                    "body": "array $body"
-                },
-                "returns": "mixed"
-            },
-            "POST /v1/groups/{group_id}/auth/invalidate": {
-                "method": "DatabaseGroup::invalidateTokens",
-                "params": {
-                    "path:group_id": "string $groupId"
-                },
-                "returns": "void"
-            },
-            "POST /v1/live/live_db": {
-                "method": "LiveMetrics::liveMetricsDBs",
-                "params": {
-                    "body": "array $body"
-                },
-                "returns": "mixed"
-            },
-            "POST /v1/live/live_group": {
-                "method": "LiveMetrics::liveMetricsGroups",
-                "params": {
-                    "body": "array $body"
-                },
-                "returns": "mixed"
-            },
-            "POST /v2/databases": {
-                "method": "DatabaseV2::create",
-                "params": {
-                    "body": "array $body"
-                },
-                "returns": "mixed"
-            },
-            "POST /v2/databases/{db_id}/auth/revoke": {
-                "method": "DatabaseV2::invalidateTokens",
-                "params": {
-                    "path:db_id": "string $dbId"
-                },
-                "returns": "void"
-            },
-            "PUT /v2/databases/{db_id}/auth/generate": {
-                "method": "DatabaseV2::generateToken",
                 "params": {
                     "path:db_id": "string $dbId",
                     "body": "array $body"
@@ -1538,6 +1470,10 @@
                 "ReadOnly": "read-only"
             },
             "Authorization3": {
+                "FullAccess": "full-access",
+                "ReadOnly": "read-only"
+            },
+            "AuthorizationV3": {
                 "FullAccess": "full-access",
                 "ReadOnly": "read-only"
             },
@@ -1598,6 +1534,20 @@
                 "Asia": "ASIA",
                 "Oc": "OC"
             }
+        },
+        "deprecatedEnumCases": {
+            "Authorization": [
+                "FullAccess",
+                "ReadOnly"
+            ],
+            "Authorization2": [
+                "FullAccess",
+                "ReadOnly"
+            ],
+            "Authorization3": [
+                "FullAccess",
+                "ReadOnly"
+            ]
         }
     },
     "EdgeScripting": {
@@ -1691,6 +1641,35 @@
                 "params": {
                     "path:id": "int $id",
                     "path:variableId": "int $variableId"
+                },
+                "returns": "mixed"
+            },
+            "GET /{scriptId}": {
+                "method": "Logs::listEdgeScriptLogs",
+                "params": {
+                    "path:scriptId": "int $scriptId",
+                    "query:logsToReturn": "?int $logsToReturn = null",
+                    "query:order": "?string $order = null",
+                    "query:filterByDate": "?bool $filterByDate = null",
+                    "query:type": "?string $type = null",
+                    "query:ServerZone": "?string $serverZone = null",
+                    "query:Type": "?string $typeLabel = null",
+                    "query:Level": "?string $level = null"
+                },
+                "returns": "mixed"
+            },
+            "GET /{scriptId}/{date}": {
+                "method": "Logs::listByDate",
+                "params": {
+                    "path:scriptId": "int $scriptId",
+                    "path:date": "string $date",
+                    "query:logsToReturn": "?int $logsToReturn = null",
+                    "query:order": "?string $order = null",
+                    "query:filterByDate": "?bool $filterByDate = null",
+                    "query:type": "?string $type = null",
+                    "query:ServerZone": "?string $serverZone = null",
+                    "query:Type": "?string $typeLabel = null",
+                    "query:Level": "?string $level = null"
                 },
                 "returns": "mixed"
             },
@@ -1844,7 +1823,8 @@
                     "query:sort": "?string $sort = null",
                     "query:status": "?string $status = null",
                     "query:search": "?string $search = null",
-                    "query:download": "?bool $download = null"
+                    "query:download": "?bool $download = null",
+                    "query:timezone": "?string $timezone = null"
                 },
                 "returns": "StreamInterface"
             }
@@ -1941,6 +1921,41 @@
                 "method": "Endpoints::listApplicationEndpoints",
                 "params": {
                     "path:appId": "string $appId"
+                },
+                "returns": "mixed"
+            },
+            "GET /apps/{appId}/logs": {
+                "method": "Applications::getApplicationLogs",
+                "params": {
+                    "path:appId": "string $appId",
+                    "query:from": "?string $from = null",
+                    "query:to": "?string $to = null",
+                    "query:pod": "?array $pod = null",
+                    "query:container": "?array $container = null",
+                    "query:source": "?array $source = null",
+                    "query:search": "?string $search = null",
+                    "query:region": "?array $region = null",
+                    "query:sort": "?string $sort = null",
+                    "query:orderBy": "?array $orderBy = null",
+                    "query:limit": "?int $limit = null",
+                    "query:offset": "?int $offset = null"
+                },
+                "returns": "mixed"
+            },
+            "GET /apps/{appId}/logs/labels": {
+                "method": "Applications::listApplicationLogLabels",
+                "params": {
+                    "path:appId": "string $appId"
+                },
+                "returns": "mixed"
+            },
+            "GET /apps/{appId}/logs/labels/{labelId}": {
+                "method": "Applications::getApplicationLogLabelValues",
+                "params": {
+                    "path:appId": "string $appId",
+                    "path:labelId": "string $labelId",
+                    "query:from": "?string $from = null",
+                    "query:to": "?string $to = null"
                 },
                 "returns": "mixed"
             },
@@ -2111,6 +2126,14 @@
                 },
                 "returns": "void"
             },
+            "POST /apps/{appId}/exec": {
+                "method": "Applications::requestContainerExecSession",
+                "params": {
+                    "path:appId": "string $appId",
+                    "body": "?array $body = null"
+                },
+                "returns": "mixed"
+            },
             "POST /apps/{appId}/pods/{podId}/recreate": {
                 "method": "Pods::recreatePod",
                 "params": {
@@ -2253,6 +2276,15 @@
                 },
                 "returns": "void"
             },
+            "PUT /apps/{appId}/volumes/{volumeId}/mounts": {
+                "method": "Volumes::setVolumeMounts",
+                "params": {
+                    "path:appId": "string $appId",
+                    "path:volumeId": "string $volumeId",
+                    "body": "array $body"
+                },
+                "returns": "mixed"
+            },
             "PUT /log/forwarding/{appId}": {
                 "method": "LogForwarding::updateLogForwardingConfiguration",
                 "params": {
@@ -2390,6 +2422,13 @@
                 "Always": "always",
                 "IfNotPresent": "ifNotPresent"
             },
+            "LogLabel": {
+                "Pod": "pod",
+                "Container": "container",
+                "Source": "source",
+                "Region": "region",
+                "RegionZone": "regionZone"
+            },
             "PodStatus": {
                 "NotScheduled": "notScheduled",
                 "Scheduled": "scheduled",
@@ -2421,12 +2460,20 @@
                 "InUse": "inUse",
                 "Removed": "removed"
             },
+            "RollingUpdateFailurePolicy": {
+                "Rollback": "rollback",
+                "Complete": "complete"
+            },
             "SavedContainerRegistryStatus": {
                 "Saved": "saved",
                 "SecretsValidationFailed": "secretsValidationFailed",
                 "UnknownErrorOccured": "unknownErrorOccured",
                 "NotFound": "notFound",
                 "InvalidInput": "invalidInput"
+            },
+            "Sorting": {
+                "Ascending": "ascending",
+                "Descending": "descending"
             },
             "VolumeStatus": {
                 "Unknown": "unknown",

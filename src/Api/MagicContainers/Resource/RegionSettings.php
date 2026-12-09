@@ -27,7 +27,7 @@ final class RegionSettings
      *
      * `GET /apps/{appId}/region-settings`
      *
-     * Retrieves the current region settings for an application, including allowed regions, required regions, and maximum allowed regions.
+     * Retrieves the current region settings for an application, including allowed regions, required regions, and maximum allowed regions. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param string $appId The ID of the application
      * @return RegionSettings2
@@ -48,7 +48,7 @@ final class RegionSettings
      *
      * `PUT /apps/{appId}/region-settings`
      *
-     * Updates the region settings for an application, including allowed regions, required regions, and maximum allowed regions.
+     * Updates the region settings for an application, including allowed regions, required regions, and maximum allowed regions. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId The ID of the application
      * @param UpdateRegionSettingsRequest|null $body Region settings to update

@@ -24,7 +24,7 @@ final class Pods
      *
      * `POST /apps/{appId}/pods/{podId}/recreate`
      *
-     * Recreate a pod, deleting previous one.
+     * Recreate a pod, deleting previous one. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId
      * @param string $podId

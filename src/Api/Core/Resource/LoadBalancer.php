@@ -35,6 +35,8 @@ final class LoadBalancer
      *
      * `POST /loadbalancer/{loadBalancerId}/origingroup/{originGroupId}/origin`
      *
+     * Scoped API key permission: - `LoadBalancer.Update`
+     *
      * @param int $loadBalancerId
      * @param int $originGroupId
      * @param LoadBalancerOriginCreateModel $body The model for the new origin
@@ -55,6 +57,8 @@ final class LoadBalancer
      * Update an existing origin
      *
      * `POST /loadbalancer/{loadBalancerId}/origingroup/{originGroupId}/origin/{originId}`
+     *
+     * Scoped API key permission: - `LoadBalancer.Update`
      *
      * @param int $loadBalancerId
      * @param int $originGroupId
@@ -78,6 +82,8 @@ final class LoadBalancer
      *
      * `DELETE /loadbalancer/{loadBalancerId}/origingroup/{originGroupId}/origin/{originId}`
      *
+     * Scoped API key permission: - `LoadBalancer.Update`
+     *
      * @param int $loadBalancerId
      * @param int $originGroupId
      * @param int $originId
@@ -94,6 +100,8 @@ final class LoadBalancer
      * Add a new origin group to a Load Balancer profile
      *
      * `POST /loadbalancer/{loadBalancerId}/origingroup`
+     *
+     * Scoped API key permission: - `LoadBalancer.Update`
      *
      * @param int $loadBalancerId
      * @param OriginGroupCreateModel $body The model for the new origin group
@@ -114,6 +122,8 @@ final class LoadBalancer
      * Update an origin group in a Load Balancer profile
      *
      * `POST /loadbalancer/{loadBalancerId}/origingroup/{id}`
+     *
+     * Scoped API key permission: - `LoadBalancer.Update`
      *
      * @param int $loadBalancerId
      * @param int $id
@@ -136,6 +146,8 @@ final class LoadBalancer
      *
      * `DELETE /loadbalancer/{loadBalancerId}/origingroup/{id}`
      *
+     * Scoped API key permission: - `LoadBalancer.Update`
+     *
      * @param int $loadBalancerId
      * @param int $id
      *
@@ -151,6 +163,8 @@ final class LoadBalancer
      * Get the list of Load Balancer profiles
      *
      * `GET /loadbalancer`
+     *
+     * Scoped API key permissions (any one of): - `LoadBalancer.Read` - `LoadBalancer.Update`
      *
      * @param int|null $page
      * @param int|null $count
@@ -172,6 +186,8 @@ final class LoadBalancer
      *
      * `POST /loadbalancer`
      *
+     * Scoped API key permission: - `LoadBalancer.Create`
+     *
      * @param LoadBalancerSettingsModel $body The model for the new Load Balancer profile
      * @return LoadBalancerProfileModel
      *
@@ -191,6 +207,8 @@ final class LoadBalancer
      *
      * `GET /loadbalancer/{loadBalancerId}`
      *
+     * Scoped API key permissions (any one of): - `LoadBalancer.Read` - `LoadBalancer.Update`
+     *
      * @param int $loadBalancerId
      * @return LoadBalancerProfileModel
      *
@@ -209,6 +227,8 @@ final class LoadBalancer
      * Update a Load Balancer profile
      *
      * `POST /loadbalancer/{loadBalancerId}`
+     *
+     * Scoped API key permission: - `LoadBalancer.Update`
      *
      * @param int $loadBalancerId
      * @param LoadBalancerSettingsModel $body The model for updating the Load Balancer profile
@@ -230,6 +250,8 @@ final class LoadBalancer
      *
      * `DELETE /loadbalancer/{loadBalancerId}`
      *
+     * Scoped API key permission: - `LoadBalancer.Delete`
+     *
      * @param int $loadBalancerId
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -244,6 +266,8 @@ final class LoadBalancer
      * Get Load Balancer statistics
      *
      * `GET /loadbalancer/{loadBalancerId}/statistics`
+     *
+     * Scoped API key permission: - `LoadBalancer.Statistics`
      *
      * @param int $loadBalancerId
      * @param string|null $from (Optional) The start date of the statistics. If no value is passed, the last 24 hours will be returned. Rounded to full-day boundaries unless hourly=true and exactRange=true.
@@ -268,6 +292,8 @@ final class LoadBalancer
      *
      * `GET /loadbalancer/{loadBalancerId}/pullzones`
      *
+     * Scoped API key permission: - `LoadBalancer.Statistics`
+     *
      * @param int $loadBalancerId
      * @param string|null $from
      * @param string|null $to
@@ -289,6 +315,8 @@ final class LoadBalancer
      *
      * `GET /loadbalancer/statistics`
      *
+     * Scoped API key permission: - `LoadBalancer.Statistics`
+     *
      * @param string|null $from
      * @param string|null $to
      * @return list<LoadBalancerAccountSummaryModel>
@@ -308,6 +336,8 @@ final class LoadBalancer
      * Get current-period request usage and pricing for a Load Balancer
      *
      * `GET /loadbalancer/{loadBalancerId}/usage`
+     *
+     * Scoped API key permission: - `LoadBalancer.Statistics`
      *
      * @param int $loadBalancerId
      * @param int|null $year Year of the usage month (UTC). Defaults to the current year; supply together with month.

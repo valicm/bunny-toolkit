@@ -44,6 +44,18 @@ namespace Valicm\BunnyToolkit\Api\EdgeScripting;
  *     Code?: string|null,
  *     LastModified?: string,
  * }
+ * @phpstan-type EdgeScriptLogEntry array{
+ *     logId?: string,
+ *     timestamp?: int,
+ *     log?: string,
+ *     labels?: array<string, string>,
+ * }
+ * @phpstan-type EdgeScriptLogsResponse array{
+ *     logs?: list<EdgeScriptLogEntry>,
+ *     hasMoreData?: bool,
+ *     continuationToken?: string,
+ *     startToken?: string,
+ * }
  * @phpstan-type EdgeScriptModel array{
  *     Id?: int,
  *     Name?: string|null,

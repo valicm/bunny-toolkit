@@ -42,6 +42,8 @@ final class DnsZone
      *
      * `GET /dnszone`
      *
+     * Scoped API key permissions (any one of): - `DnsZone.Read` - `DnsZone.Update`
+     *
      * @param int|null $page
      * @param int|null $perPage
      * @param string|null $search The search term that will be used to filter the results
@@ -64,6 +66,8 @@ final class DnsZone
      *
      * `POST /dnszone`
      *
+     * Scoped API key permission: - `DnsZone.Create`
+     *
      * @param DnsZoneAddModel $body
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -78,6 +82,8 @@ final class DnsZone
      * Get DNS Zone
      *
      * `GET /dnszone/{id}`
+     *
+     * Scoped API key permissions (any one of): - `DnsZone.Read` - `DnsZone.Update`
      *
      * @param int $id The ID of the DNS Zone that will be returned
      * @param value-of<\Valicm\BunnyToolkit\Api\Core\Enum\DnsViewType>|null $view 0 = Full 1 = Lite
@@ -99,6 +105,8 @@ final class DnsZone
      *
      * `POST /dnszone/{id}`
      *
+     * Scoped API key permission: - `DnsZone.Update`
+     *
      * @param int $id The ID of the DNS Zone that will be updated
      * @param UpdateDnsZoneModel $body The configuration that should be applied to the DNS zone
      * @return DnsZoneModel
@@ -119,6 +127,8 @@ final class DnsZone
      *
      * `DELETE /dnszone/{id}`
      *
+     * Scoped API key permission: - `DnsZone.Delete`
+     *
      * @param int $id The DNS Zone ID that will be deleted.
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -133,6 +143,8 @@ final class DnsZone
      * export
      *
      * `GET /dnszone/{id}/export`
+     *
+     * Scoped API key permissions (any one of): - `DnsZone.Read` - `DnsZone.Update`
      *
      * @param int $id
      *
@@ -149,6 +161,8 @@ final class DnsZone
      *
      * `POST /dnszone/checkavailability`
      *
+     * Scoped API key permissions (any one of): - `DnsZone.Read` - `DnsZone.Update` - `DnsZone.Create`
+     *
      * @param ZoneAvailabilityRequestModel $body The zone that will be checked
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -163,6 +177,8 @@ final class DnsZone
      * List DNS Zone Records
      *
      * `GET /dnszone/{zoneId}/records`
+     *
+     * Scoped API key permissions (any one of): - `DnsZone.Read` - `DnsZone.Update`
      *
      * @param int $zoneId The ID of the DNS Zone
      * @param int|null $page
@@ -187,6 +203,8 @@ final class DnsZone
      *
      * `PUT /dnszone/{zoneId}/records`
      *
+     * Scoped API key permission: - `DnsZone.Update`
+     *
      * @param int $zoneId The DNS Zone ID to which the record will be added.
      * @param AddDnsRecordModel $body
      * @return DnsRecordModel
@@ -207,6 +225,8 @@ final class DnsZone
      *
      * `POST /dnszone/{zoneId}/records/{id}`
      *
+     * Scoped API key permission: - `DnsZone.Update`
+     *
      * @param int $zoneId The DNS Zone ID that contains the record.
      * @param int $id The ID of the DNS record that will be updated.
      * @param UpdateDnsRecordModel $body
@@ -224,6 +244,8 @@ final class DnsZone
      *
      * `DELETE /dnszone/{zoneId}/records/{id}`
      *
+     * Scoped API key permission: - `DnsZone.Update`
+     *
      * @param int $zoneId The DNS Zone ID that contains the record.
      * @param int $id The ID of the DNS record that will be deleted.
      *
@@ -239,6 +261,8 @@ final class DnsZone
      * Import DNS Records
      *
      * `POST /dnszone/{zoneId}/import`
+     *
+     * Scoped API key permission: - `DnsZone.Update`
      *
      * @param int $zoneId The DNS Zone ID that should import the data.
      * @return DnsZoneImportResultModel
@@ -259,6 +283,8 @@ final class DnsZone
      *
      * `POST /dnszone/{zoneId}/certificate/issue`
      *
+     * Scoped API key permission: - `DnsZone.Update`
+     *
      * @param int $zoneId The DNS Zone ID requiring a new certificate.
      * @param IssueWildcardCertificateRequestModel|null $body
      *
@@ -274,6 +300,8 @@ final class DnsZone
      * Get DNS Query Statistics
      *
      * `GET /dnszone/{id}/statistics`
+     *
+     * Scoped API key permission: - `DnsZone.Statistics`
      *
      * @param int $id The ID of the DNS Zone for which the statistics will be returned
      * @param string|null $dateFrom (Optional) The start date of the statistics. If no value is passed, the last 30 days will be returned
@@ -296,6 +324,8 @@ final class DnsZone
      *
      * `POST /dnszone/{id}/dnssec`
      *
+     * Scoped API key permission: - `DnsZone.Update`
+     *
      * @param int $id The ID of the DNS Zone for which DNSSEC will be enabled
      * @return DnsSecDsRecordModel
      *
@@ -314,6 +344,8 @@ final class DnsZone
      * Disable DNSSEC on a DNS Zone
      *
      * `DELETE /dnszone/{id}/dnssec`
+     *
+     * Scoped API key permission: - `DnsZone.Update`
      *
      * @param int $id The ID of the DNS Zone for which DNSSEC will be disabled
      * @return DnsSecDsRecordModel
@@ -334,6 +366,8 @@ final class DnsZone
      *
      * `POST /dnszone/records/scan`
      *
+     * Scoped API key permissions (any one of): - `DnsZone.Update` - `DnsZone.Create`
+     *
      * @param TriggerDnsZoneRecordScanRequest $body
      * @return DnsZoneRecordScanTriggerResponse
      *
@@ -352,6 +386,8 @@ final class DnsZone
      * Get the latest DNS record scan result for a DNS Zone
      *
      * `GET /dnszone/{zoneId}/records/scan`
+     *
+     * Scoped API key permissions (any one of): - `DnsZone.Read` - `DnsZone.Update`
      *
      * @param int $zoneId The DNS Zone ID
      * @return DnsZoneRecordScanJobResponse

@@ -28,7 +28,7 @@ final class Containers
      *
      * `PUT /apps/{appId}/containers/{containerId}/env`
      *
-     * Replaces all environment variables for a container template. All existing environment variables will be removed and replaced with the provided set.
+     * Replaces all environment variables for a container template. All existing environment variables will be removed and replaced with the provided set. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId The ID of the application
      * @param string $containerId The ID of the container template
@@ -51,7 +51,7 @@ final class Containers
      *
      * `GET /apps/{appId}/containers/{containerId}`
      *
-     * Gets a container template within an application.
+     * Gets a container template within an application. Scoped API key permissions (any one of): - `MagicContainers.Update` - `MagicContainers.Read`
      *
      * @param string $appId The ID of the application
      * @param string $containerId The ID of the container template
@@ -73,7 +73,7 @@ final class Containers
      *
      * `PATCH /apps/{appId}/containers/{containerId}`
      *
-     * Partially updates a container template within an application. Only provided fields will be updated; existing fields not included in the request will remain unchanged.
+     * Partially updates a container template within an application. Only provided fields will be updated; existing fields not included in the request will remain unchanged. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId The ID of the application
      * @param string $containerId The ID of the container template to update
@@ -96,7 +96,7 @@ final class Containers
      *
      * `DELETE /apps/{appId}/containers/{containerId}`
      *
-     * Deletes a container template from an application.
+     * Deletes a container template from an application. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId The ID of the application
      * @param string $containerId The ID of the container template to delete
@@ -114,7 +114,7 @@ final class Containers
      *
      * `POST /apps/{appId}/containers`
      *
-     * Adds a new container template to an application.
+     * Adds a new container template to an application. Scoped API key permission: - `MagicContainers.Update`
      *
      * @param string $appId The ID of the application
      * @param AddContainerRequest|null $body The container template configuration

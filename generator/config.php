@@ -12,6 +12,9 @@ declare(strict_types=1);
  * - baseUrl: the API's base URL, where the spec doesn't list servers.
  * - methodNames: "METHOD /path" => method name, for operations whose derived
  *   name is unclear or collides. Generation fails on a collision.
+ * - paramNames: "METHOD /path" => ["in:wireName" => parameter name], for
+ *   parameters whose derived name is unclear, such as two whose names differ
+ *   only in case.
  * - resourceNames: tag => resource class name.
  * - defaultResource: resource for operations without a tag.
  * - slashParams: path parameters whose value may contain "/".
@@ -21,10 +24,15 @@ declare(strict_types=1);
  * - responseSchemas: "METHOD /path" => component schema name, for a JSON
  *   response body the spec leaves out. Takes precedence over responseKinds.
  * - experimental: the API is outside the backward compatibility promise, so
- *   breaking changes to it don't need a major version.
+ *   breaking changes to it don't need a major version, and operations Bunny
+ *   removes from its spec go with them instead of being kept in specs/removed/.
  *
- * Names here only apply to operations that aren't in generator/api.lock.json
- * yet; locked operations keep their names until the next major version.
+ * Names here only apply to operations and parameters that aren't in
+ * generator/api.lock.json yet; locked ones keep their names until the next
+ * major version.
+ *
+ * An operation, or its path, may declare its own server; it is then sent to
+ * that host instead of the API's.
  */
 return [
     'core' => [
@@ -52,6 +60,12 @@ return [
         'title' => 'Edge Scripting API',
         'methodNames' => [
             'POST /compute/script/{id}/publish/{uuid}' => 'publishByUuid',
+        ],
+        'paramNames' => [
+            // "type" is the response format; "Type" filters by the Type label,
+            // like ServerZone and Level.
+            'GET /{scriptId}' => ['query:Type' => 'typeLabel'],
+            'GET /{scriptId}/{date}' => ['query:Type' => 'typeLabel'],
         ],
     ],
     'shield' => [

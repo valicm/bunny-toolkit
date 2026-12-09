@@ -30,7 +30,7 @@ final class DatabaseApi
     }
 
     /**
-     * A [Database] is part of a [DatabaseGroup].
+     * A database of the account: created, read, updated and deleted here, with its usage and statistics, and the tokens its clients connect with. Where it is hosted, and its primary and replicas, are managed by Bunny.
      */
     public function database(): Resource\Database
     {
@@ -38,23 +38,7 @@ final class DatabaseApi
     }
 
     /**
-     * All databases are parts of a [DatabaseGroup]. This [DatabaseGroup] is the entity we start and stop in some locations, it's the entity using ressources and sharing them to the whole databases underneeth. Every database under a [DatabaseGroup] are going to share the same Libsql Version. Those [DatabaseGroup] when hosted somewhere are either a Primary or a Replica. You do not need to handle this as this is autopiloted by Bunny itself.
-     */
-    public function databaseGroup(): Resource\DatabaseGroup
-    {
-        return new Resource\DatabaseGroup($this->client);
-    }
-
-    /**
-     * DatabaseV2 endpoints.
-     */
-    public function databaseV2(): Resource\DatabaseV2
-    {
-        return new Resource\DatabaseV2($this->client);
-    }
-
-    /**
-     * Request associated to the live metrics.
+     * Where databases are loaded right now: on a primary, on replicas only, or nowhere.
      */
     public function liveMetrics(): Resource\LiveMetrics
     {

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 - 2026-12-09
+
+- Bunny's specs updated. New: scoped API keys (`Bunny::core()->scopedApiKeys()` lists, reads, creates, copies and deletes them, and lists the permissions they can be granted); pull zone tags (`PullZone::listPullZoneTags()`, `addPullZoneTags()`, `removePullZoneTags()` and `listTagsAcrossPullZones()`); Edge Script logs from `scripting-logging.bunny.net` (`Bunny::edgeScripting()->logs()`: `listEdgeScriptLogs()` for today, `listByDate()`); Magic Containers' `Applications::getApplicationLogs()`, `listApplicationLogLabels()`, `getApplicationLogLabelValues()` and `requestContainerExecSession()`, `Volumes::setVolumeMounts()`, and the `LogLabel`, `RollingUpdateFailurePolicy` and `Sorting` enums; and an optional `$timezone` on `LegacyLogs::getDailyLog()`.
+- Database API (`@experimental`): Bunny replaced its `/v1` and `/v2` endpoints with `/v3`, and the client follows. `Database` and `Configuration` call `/v3`. `Database::list()` takes `$page`, `$search` and `$perPage` instead of `$groupId`, `readDatabase()` and `createDatabase()` are now `read()` and `create()`, and `update()`, `statistics()`, `aggregatedUsage()` and `activeStats()` are new. Gone: `databaseGroup()` and `databaseV2()` with their resources, `Database::previewFork()`, `previewListVersions()` and `previewDestructiveRestore()`, and `LiveMetrics::liveMetricsDBs()` and `liveMetricsGroups()`, which `liveMetricsOfDatabases()` replaces. The `Authorization`, `Authorization2` and `Authorization3` enums are deprecated for `AuthorizationV3`.
+- `ApiClient` sends a path that is an absolute URL as it is, for endpoints on another host than the API's.
+- Generator: an operation whose path declares its own server is sent there, and `paramNames` in `generator/config.php` names a parameter as `methodNames` names an operation. Experimental APIs no longer keep the operations Bunny removes: one kept there can hold the name of the operation that replaced it, which stopped `composer generate`.
+- The weekly specs pull request also shows the output of `composer update-specs`, which lists the operations it keeps.
+
 ## 1.0.1 - 2026-11-04
 
 - `CachingChoices::PAGE_TIMES` offers `0` and `60`. At `0` a browser asks every time, while the edge goes on keeping the response.

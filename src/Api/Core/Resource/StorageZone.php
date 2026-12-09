@@ -50,6 +50,8 @@ final class StorageZone
      *
      * `GET /storagezone`
      *
+     * Scoped API key permissions (any one of): - `StorageZone.Read` - `StorageZone.Update`
+     *
      * @param int|null $page The page number to return. When set to 0 (default), all items are returned as a plain array. When set to a value greater than 0, items are returned in a paginated response object.
      * @param int|null $perPage
      * @param bool|null $includeDeleted
@@ -72,6 +74,8 @@ final class StorageZone
      *
      * `POST /storagezone`
      *
+     * Scoped API key permission: - `StorageZone.Create`
+     *
      * @param StorageZoneModelAdd $body The storage zone that will be added
      * @return StorageZoneModel
      *
@@ -91,6 +95,8 @@ final class StorageZone
      *
      * `POST /storagezone/checkavailability`
      *
+     * Scoped API key permissions (any one of): - `StorageZone.Read` - `StorageZone.Update` - `StorageZone.Create`
+     *
      * @param ZoneAvailabilityRequestModel $body The zone that will be checked
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -105,6 +111,8 @@ final class StorageZone
      * Get Storage Zone
      *
      * `GET /storagezone/{id}`
+     *
+     * Scoped API key permissions (any one of): - `StorageZone.Read` - `StorageZone.Update`
      *
      * @param int $id The ID of the Storage Zone that should be returned
      * @return StorageZoneModel
@@ -125,6 +133,8 @@ final class StorageZone
      *
      * `POST /storagezone/{id}`
      *
+     * Scoped API key permission: - `StorageZone.Update`
+     *
      * @param int $id The ID of the storage zone that should be updated
      * @param StorageZoneSettingsModel $body The configuration that should be applied to the storage zone
      *
@@ -140,6 +150,8 @@ final class StorageZone
      * Delete Storage Zone
      *
      * `DELETE /storagezone/{id}`
+     *
+     * Scoped API key permission: - `StorageZone.Delete`
      *
      * @param int $id The Storage Zone ID that should be deleted
      * @param bool|null $deleteLinkedPullZones Deletes all pull zones linked to this storage zone (default behavior)
@@ -157,6 +169,8 @@ final class StorageZone
      *
      * `POST /storagezone/{id}/resetPassword`
      *
+     * Scoped API key permission: - `StorageZone.Update`
+     *
      * @param int $id The ID of the storage zone that should have the password reset
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -172,6 +186,8 @@ final class StorageZone
      *
      * `POST /storagezone/resetReadOnlyPassword`
      *
+     * Scoped API key permission: - `StorageZone.Update`
+     *
      * @param int $id The ID of the storage zone that should have the read-only password reset
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -186,6 +202,8 @@ final class StorageZone
      * Get Storage Zone Egress Statistics
      *
      * `GET /storagezone/{id}/statistics/egress`
+     *
+     * Scoped API key permission: - `StorageZone.Statistics`
      *
      * @param int $id The ID of the storage zone
      * @param string|null $dateFrom (Optional) The start date of the statistics. If no value is passed, the last 30 days will be returned.
@@ -208,6 +226,8 @@ final class StorageZone
      * Get Storage Zone Statistics
      *
      * `GET /storagezone/{id}/statistics`
+     *
+     * Scoped API key permission: - `StorageZone.Statistics`
      *
      * @param int $id The ID of the storage zone
      * @param string|null $dateFrom (Optional) The start date of the statistics. If no value is passed, the last 30 days will be returned.

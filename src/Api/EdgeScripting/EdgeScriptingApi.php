@@ -36,6 +36,14 @@ final class EdgeScriptingApi
     }
 
     /**
+     * Logs endpoints.
+     */
+    public function logs(): Resource\Logs
+    {
+        return new Resource\Logs($this->client);
+    }
+
+    /**
      * Release endpoints.
      */
     public function release(): Resource\Release

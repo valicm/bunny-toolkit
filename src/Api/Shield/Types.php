@@ -194,12 +194,12 @@ namespace Valicm\BunnyToolkit\Api\Shield;
  *     ruleConfiguration?: CreateCustomWafRuleModel,
  * }
  * @phpstan-type CreateShieldZoneRequest array{
- *     shieldZone?: ShieldZoneRequest,
- *     pullZoneId: int,
  *     accessLists?: array<string, value-of<\Valicm\BunnyToolkit\Api\Shield\Enum\AccessListAction>>|null,
  *     botDetectionExecutionMode?: value-of<\Valicm\BunnyToolkit\Api\Shield\Enum\BotDetectionExecutionMode>,
  *     csamScanningMode?: value-of<\Valicm\BunnyToolkit\Api\Shield\Enum\UploadScanningScannerMode>,
  *     antivirusScanningMode?: value-of<\Valicm\BunnyToolkit\Api\Shield\Enum\UploadScanningScannerMode>,
+ *     shieldZone?: ShieldZoneRequest,
+ *     pullZoneId: int,
  * }
  * @phpstan-type CreateShieldZoneResponse array{
  *     data?: CreateShieldZoneRequest,
@@ -584,6 +584,7 @@ namespace Valicm\BunnyToolkit\Api\Shield;
  *     wafResponseBodyLimitAction?: value-of<\Valicm\BunnyToolkit\Api\Shield\Enum\WAFPayloadLimitAction>,
  *     rateLimitRulesLimit?: int,
  *     customWafRulesLimit?: int,
+ *     ruleConditionsLimit?: int,
  *     planType?: value-of<\Valicm\BunnyToolkit\Api\Shield\Enum\ShieldPlanType>,
  *     dDoSShieldSensitivity?: value-of<\Valicm\BunnyToolkit\Api\Shield\Enum\DDoSShieldSensitivity>,
  *     dDoSExecutionMode?: value-of<\Valicm\BunnyToolkit\Api\Shield\Enum\DDoSExecutionMode>,
@@ -727,8 +728,8 @@ namespace Valicm\BunnyToolkit\Api\Shield;
  *     filesScanned?: int,
  * }
  * @phpstan-type UploadScanningConfigurationResponse array{
- *     error?: GenericRequestResponse,
  *     data?: UploadScanningConfigurationState,
+ *     error?: GenericRequestResponse,
  * }
  * @phpstan-type UploadScanningConfigurationState array{
  *     shieldZoneId?: int,

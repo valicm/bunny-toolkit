@@ -18,16 +18,19 @@ use Valicm\BunnyToolkit\Http\ApiException;
  * @phpstan-import-type AddBlockedReferrerRequestModel from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type AddCertificateRequestModel from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type AddHostnameRequestModel from \Valicm\BunnyToolkit\Api\Core\Types
+ * @phpstan-import-type AddPullZoneTagsModel from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type EdgeRuleV2Model from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type ExternalDnsCertificateRequest from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type ExternalHttpCertificateRequest from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type ForceSSLRequestModel from \Valicm\BunnyToolkit\Api\Core\Types
+ * @phpstan-import-type PaginationListModelOfPullZoneTagsModel from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type PrivateKeyUpdateModel from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type PullZoneAddModel from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type PullZoneCountModel from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type PullZoneModel from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type PullZonePurgeModel from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type PullZoneSettingsModel from \Valicm\BunnyToolkit\Api\Core\Types
+ * @phpstan-import-type PullZoneTagModel from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type RemoveAllowedReferrerRequestModel from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type RemoveBlockedIpRequestModel from \Valicm\BunnyToolkit\Api\Core\Types
  * @phpstan-import-type RemoveCertificateRequestModel from \Valicm\BunnyToolkit\Api\Core\Types
@@ -46,6 +49,8 @@ final class PullZone
      * List Pull Zones
      *
      * `GET /pullzone`
+     *
+     * Scoped API key permissions (any one of): - `PullZone.Read` - `PullZone.Update`
      *
      * @param int|null $page The page number to return. When set to 0 (default), all items are returned as a plain array. When set to a value greater than 0, items are returned in a paginated response object.
      * @param int|null $perPage
@@ -69,6 +74,8 @@ final class PullZone
      *
      * `POST /pullzone`
      *
+     * Scoped API key permission: - `PullZone.Create`
+     *
      * @param PullZoneAddModel $body The Pull Zone that will be added
      * @return PullZoneModel
      *
@@ -88,6 +95,8 @@ final class PullZone
      *
      * `GET /pullzone/count`
      *
+     * Scoped API key permissions (any one of): - `PullZone.Read` - `PullZone.Update`
+     *
      * @return PullZoneCountModel
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -105,6 +114,8 @@ final class PullZone
      * Get Pull Zone
      *
      * `GET /pullzone/{id}`
+     *
+     * Scoped API key permissions (any one of): - `PullZone.Read` - `PullZone.Update`
      *
      * @param int $id The ID of the Pull Zone that should be returned
      * @param bool|null $includeCertificate Determines if the result hostnames should contain the SSL certificate
@@ -126,6 +137,8 @@ final class PullZone
      *
      * `POST /pullzone/{id}`
      *
+     * Scoped API key permission: - `PullZone.Update`
+     *
      * @param int $id The ID of the Pull Zone that should be updated
      * @param PullZoneSettingsModel $body The Pull Zone update configuration
      * @return PullZoneModel
@@ -146,6 +159,8 @@ final class PullZone
      *
      * `DELETE /pullzone/{id}`
      *
+     * Scoped API key permission: - `PullZone.Delete`
+     *
      * @param int $id The ID of the Pull Zone that should be deleted
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -160,6 +175,8 @@ final class PullZone
      * Delete Edge Rule
      *
      * `DELETE /pullzone/{pullZoneId}/edgerules/{edgeRuleId}`
+     *
+     * Scoped API key permission: - `PullZone.Update`
      *
      * @param int $pullZoneId The ID of the Pull Zone that contains the Edge Rule
      * @param string $edgeRuleId The ID of the Edge Rule that should be deleted
@@ -177,6 +194,8 @@ final class PullZone
      *
      * `POST /pullzone/{pullZoneId}/edgerules/addOrUpdate`
      *
+     * Scoped API key permission: - `PullZone.Update`
+     *
      * @param int $pullZoneId The ID of the Pull Zone where the Edge Rule will be created
      * @param EdgeRuleV2Model $body The Edge Rule that will be added
      *
@@ -192,6 +211,8 @@ final class PullZone
      * Set Edge Rule Enabled
      *
      * `POST /pullzone/{pullZoneId}/edgerules/{edgeRuleId}/setEdgeRuleEnabled`
+     *
+     * Scoped API key permission: - `PullZone.Update`
      *
      * @param int $pullZoneId The ID of the Pull Zone that contains the Edge Rule
      * @param string $edgeRuleId The ID of the Edge Rule that should be updated
@@ -210,6 +231,8 @@ final class PullZone
      *
      * `POST /pullzone/{id}/updatePrivateKeyType`
      *
+     * Scoped API key permission: - `PullZone.Update`
+     *
      * @param int $id The hostname that the private key type will be updated on
      * @param PrivateKeyUpdateModel $body
      *
@@ -225,6 +248,8 @@ final class PullZone
      * Load Free Certificate
      *
      * `GET /pullzone/loadFreeCertificate`
+     *
+     * Scoped API key permission: - `PullZone.Update`
      *
      * @param string $hostname The hostname that the certificate will be loaded for
      * @param bool|null $useOnlyHttp01 If false and a Bunny DNS Zone exists for the domain, DNS01 validation we be attempted. This has no effect on wildcard domains, as this can only use DNS01
@@ -242,6 +267,8 @@ final class PullZone
      *
      * `POST /pullzone/requestExternalDnsCertificate`
      *
+     * Scoped API key permission: - `PullZone.Update`
+     *
      * @param ExternalDnsCertificateRequest $body
      * @return mixed
      *
@@ -258,6 +285,8 @@ final class PullZone
      *
      * `POST /pullzone/completeExternalDnsCertificate`
      *
+     * Scoped API key permission: - `PullZone.Update`
+     *
      * @param ExternalDnsCertificateRequest $body
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -272,6 +301,8 @@ final class PullZone
      * Request External HTTP Certificate
      *
      * `POST /pullzone/requestExternalHttpCertificate`
+     *
+     * Scoped API key permission: - `PullZone.Update`
      *
      * @param ExternalHttpCertificateRequest $body
      * @return mixed
@@ -289,6 +320,8 @@ final class PullZone
      *
      * `POST /pullzone/completeExternalHttpCertificate`
      *
+     * Scoped API key permission: - `PullZone.Update`
+     *
      * @param ExternalHttpCertificateRequest $body
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -303,6 +336,8 @@ final class PullZone
      * Purge Cache
      *
      * `POST /pullzone/{id}/purgeCache`
+     *
+     * Scoped API key permissions (any one of): - `PullZone.Update` - `PullZone.Purge`
      *
      * @param int $id The ID of the Pull Zone that should be cleared
      * @param PullZonePurgeModel|null $body
@@ -320,6 +355,8 @@ final class PullZone
      *
      * `POST /pullzone/checkavailability`
      *
+     * Scoped API key permissions (any one of): - `PullZone.Read` - `PullZone.Update` - `PullZone.Create`
+     *
      * @param ZoneAvailabilityRequestModel $body The zone that will be checked
      *
      * @throws ApiException When Bunny answers with an error status.
@@ -334,6 +371,8 @@ final class PullZone
      * Add Custom Certificate
      *
      * `POST /pullzone/{id}/addCertificate`
+     *
+     * Scoped API key permission: - `PullZone.Update`
      *
      * @param int $id The ID of the requested Pull Zone
      * @param AddCertificateRequestModel $body Request model
@@ -351,6 +390,8 @@ final class PullZone
      *
      * `DELETE /pullzone/{id}/removeCertificate`
      *
+     * Scoped API key permission: - `PullZone.Update`
+     *
      * @param int $id The ID of the requested Pull Zone
      * @param RemoveCertificateRequestModel $body Request model
      *
@@ -366,6 +407,8 @@ final class PullZone
      * Add Custom Hostname
      *
      * `POST /pullzone/{id}/addHostname`
+     *
+     * Scoped API key permission: - `PullZone.Update`
      *
      * @param int $id The ID of the requested Pull Zone
      * @param AddHostnameRequestModel $body Request model
@@ -383,6 +426,8 @@ final class PullZone
      *
      * `DELETE /pullzone/{id}/removeHostname`
      *
+     * Scoped API key permission: - `PullZone.Update`
+     *
      * @param int $id The ID of the requested Pull Zone
      * @param RemoveHostnameRequestModel $body Request model
      *
@@ -398,6 +443,8 @@ final class PullZone
      * Set Force SSL
      *
      * `POST /pullzone/{id}/setForceSSL`
+     *
+     * Scoped API key permission: - `PullZone.Update`
      *
      * @param int $id The ID of the requested Pull Zone
      * @param ForceSSLRequestModel $body Request model
@@ -415,6 +462,8 @@ final class PullZone
      *
      * `POST /pullzone/{id}/resetSecurityKey`
      *
+     * Scoped API key permission: - `PullZone.Update`
+     *
      * @param int $id The ID of the requested Pull Zone
      * @param ResetPullZoneSecurityKeyModel|null $body Custom security key
      *
@@ -430,6 +479,8 @@ final class PullZone
      * Add Allowed Referer
      *
      * `POST /pullzone/{id}/addAllowedReferrer`
+     *
+     * Scoped API key permission: - `PullZone.Update`
      *
      * @param int $id The ID of the requested Pull Zone
      * @param AddAllowedReferrerRequestModel $body Request model
@@ -447,6 +498,8 @@ final class PullZone
      *
      * `POST /pullzone/{id}/removeAllowedReferrer`
      *
+     * Scoped API key permission: - `PullZone.Update`
+     *
      * @param int $id The ID of the requested Pull Zone
      * @param RemoveAllowedReferrerRequestModel $body Request model
      *
@@ -462,6 +515,8 @@ final class PullZone
      * Add Blocked Referer
      *
      * `POST /pullzone/{id}/addBlockedReferrer`
+     *
+     * Scoped API key permission: - `PullZone.Update`
      *
      * @param int $id The ID of the requested Pull Zone
      * @param AddBlockedReferrerRequestModel $body Request model
@@ -479,6 +534,8 @@ final class PullZone
      *
      * `POST /pullzone/{id}/removeBlockedReferrer`
      *
+     * Scoped API key permission: - `PullZone.Update`
+     *
      * @param int $id The ID of the requested Pull Zone
      * @param RemoveAllowedReferrerRequestModel $body Request model
      *
@@ -494,6 +551,8 @@ final class PullZone
      * Add Blocked IP
      *
      * `POST /pullzone/{id}/addBlockedIp`
+     *
+     * Scoped API key permission: - `PullZone.Update`
      *
      * @param int $id The ID of the requested Pull Zone
      * @param AddBlockedIpRequestModel $body Request model
@@ -511,6 +570,8 @@ final class PullZone
      *
      * `POST /pullzone/{id}/removeBlockedIp`
      *
+     * Scoped API key permission: - `PullZone.Update`
+     *
      * @param int $id The ID of the requested Pull Zone
      * @param RemoveBlockedIpRequestModel $body Request model
      *
@@ -520,5 +581,94 @@ final class PullZone
     public function removeBlockedIp(int $id, array $body): void
     {
         $this->client->send('POST', $this->client->path('/pullzone/{id}/removeBlockedIp', ['id' => $id]), json: (object) $body);
+    }
+
+    /**
+     * List Pull Zone Tags
+     *
+     * `GET /pullzone/{id}/tags`
+     *
+     * Scoped API key permissions (any one of): - `PullZone.Read` - `PullZone.Update`
+     *
+     * @param int $id The ID of the Pull Zone
+     * @return list<PullZoneTagModel>
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function listPullZoneTags(int $id): mixed
+    {
+        /** @var list<PullZoneTagModel> $data */
+        $data = $this->client->json('GET', $this->client->path('/pullzone/{id}/tags', ['id' => $id]));
+
+        return $data;
+    }
+
+    /**
+     * Add Pull Zone Tags
+     *
+     * `POST /pullzone/{id}/tags`
+     *
+     * Scoped API key permission: - `PullZone.Update`
+     *
+     * @param int $id The ID of the Pull Zone
+     * @param AddPullZoneTagsModel $body The tags to add or overwrite
+     * @return list<PullZoneTagModel>
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function addPullZoneTags(int $id, array $body): mixed
+    {
+        /** @var list<PullZoneTagModel> $data */
+        $data = $this->client->json('POST', $this->client->path('/pullzone/{id}/tags', ['id' => $id]), json: (object) $body);
+
+        return $data;
+    }
+
+    /**
+     * Remove Pull Zone Tags
+     *
+     * `DELETE /pullzone/{id}/tags`
+     *
+     * Scoped API key permission: - `PullZone.Update`
+     *
+     * @param int $id The ID of the Pull Zone
+     * @param list<string>|null $keys The keys of the tags to remove. Keys that don't exist are ignored.
+     * @return list<PullZoneTagModel>
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function removePullZoneTags(int $id, ?array $keys = null): mixed
+    {
+        /** @var list<PullZoneTagModel> $data */
+        $data = $this->client->json('DELETE', $this->client->path('/pullzone/{id}/tags', ['id' => $id]), query: ['keys' => $keys]);
+
+        return $data;
+    }
+
+    /**
+     * List Tags Across Pull Zones
+     *
+     * `GET /pullzone/tags`
+     *
+     * Scoped API key permissions (any one of): - `PullZone.Read` - `PullZone.Update`
+     *
+     * @param string|null $key Only return Pull Zones that have a tag with this key
+     * @param string|null $value Only return Pull Zones whose tag with the given key has this value. Requires key.
+     * @param int|null $page
+     * @param int|null $perPage
+     * @return PaginationListModelOfPullZoneTagsModel
+     *
+     * @throws ApiException When Bunny answers with an error status.
+     * @throws ClientExceptionInterface When the request cannot be sent.
+     */
+    public function listTagsAcrossPullZones(?string $key = null, ?string $value = null, ?int $page = null, ?int $perPage = null): mixed
+    {
+        /** @var PaginationListModelOfPullZoneTagsModel $data */
+        $data = $this->client->json('GET', '/pullzone/tags', query: ['key' => $key, 'value' => $value, 'page' => $page, 'perPage' => $perPage]);
+
+        return $data;
     }
 }

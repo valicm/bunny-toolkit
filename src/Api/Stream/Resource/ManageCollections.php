@@ -29,7 +29,7 @@ final class ManageCollections
      *
      * `GET /library/{libraryId}/collections/{collectionId}`
      *
-     * Returns the details of a collection. Collections can group both videos and live streams, reflected separately in VideoCount and LiveStreamCount; PreviewImageUrls only reflects the videos in the collection.
+     * Returns the details of a collection. Collections can group both videos and live streams, reflected separately in VideoCount and LiveStreamCount; PreviewImageUrls only reflects the videos in the collection. Scoped API key permissions (any one of): - `VideoLibrary.Read` - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $collectionId The unique ID of the collection.
@@ -52,6 +52,8 @@ final class ManageCollections
      *
      * `POST /library/{libraryId}/collections/{collectionId}`
      *
+     * Scoped API key permission: - `VideoLibrary.Update`
+     *
      * @param int $libraryId The ID of the video library.
      * @param string $collectionId The unique ID of the collection.
      * @param UpdateCollectionModel $body
@@ -73,7 +75,7 @@ final class ManageCollections
      *
      * `DELETE /library/{libraryId}/collections/{collectionId}`
      *
-     * Permanently deletes the collection together with every video and live stream it contains — nothing is moved out of the collection first, it is deleted along with it. Fails with 400 if the collection contains a currently running live stream; stop it before deleting the collection. This cannot be undone.
+     * Permanently deletes the collection together with every video and live stream it contains — nothing is moved out of the collection first, it is deleted along with it. Fails with 400 if the collection contains a currently running live stream, or one that a publisher is connected to (in preview too); stop it, or stop publishing to it, before deleting the collection. This cannot be undone. Scoped API key permission: - `VideoLibrary.Delete`
      *
      * @param int $libraryId The ID of the video library.
      * @param string $collectionId The unique ID of the collection.
@@ -95,7 +97,7 @@ final class ManageCollections
      *
      * `GET /library/{libraryId}/collections`
      *
-     * Returns a paginated list of collections for the library. Collections can group both videos and live streams, reflected separately in VideoCount and LiveStreamCount; preview thumbnails only reflect the videos in each collection. When includeThumbnails is true, preview thumbnails are only populated for the first 60 collections of the returned page — later items in a larger page are returned without thumbnails.
+     * Returns a paginated list of collections for the library. Collections can group both videos and live streams, reflected separately in VideoCount and LiveStreamCount; preview thumbnails only reflect the videos in each collection. When includeThumbnails is true, preview thumbnails are only populated for the first 60 collections of the returned page — later items in a larger page are returned without thumbnails. Scoped API key permissions (any one of): - `VideoLibrary.Read` - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param int|null $page The page number to return, 1-based; values below 1 are treated as 1.
@@ -120,6 +122,8 @@ final class ManageCollections
      * Create Collection
      *
      * `POST /library/{libraryId}/collections`
+     *
+     * Scoped API key permissions (any one of): - `VideoLibrary.Create` - `VideoLibrary.Update`
      *
      * @param int $libraryId The ID of the video library.
      * @param UpdateCollectionModel $body

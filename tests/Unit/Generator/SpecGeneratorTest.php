@@ -316,4 +316,80 @@ final class SpecGeneratorTest extends TestCase
 
         self::assertStringContainsString("public const BASE_URL = 'https://logs.example.com';", $files['TestApi.php']);
     }
+
+    public function testSendsAnOperationToTheServerItsPathDeclares(): void
+    {
+        $spec = [
+            'servers' => [['url' => 'https://api.example.com/v1/']],
+            'paths' => [
+                '/{scriptId}' => [
+                    'servers' => [['url' => 'https://logs.example.com/']],
+                    'get' => [
+                        'tags' => ['Logs'],
+                        'summary' => 'List Logs',
+                        'parameters' => [['name' => 'scriptId', 'in' => 'path', 'required' => true, 'schema' => ['type' => 'integer']]],
+                        'responses' => ['204' => ['description' => 'None']],
+                    ],
+                ],
+                '/scripts' => [
+                    'get' => [
+                        'tags' => ['Logs'],
+                        'summary' => 'List Scripts',
+                        // The API's own server, declared again, changes nothing.
+                        'servers' => [['url' => 'https://api.example.com/v1']],
+                        'responses' => ['204' => ['description' => 'None']],
+                    ],
+                ],
+            ],
+        ];
+
+        $files = (new SpecGenerator($spec, self::CONFIG, 'App\\Api'))->generate();
+
+        $logs = $files['Resource/Logs.php'];
+        self::assertStringContainsString("\$this->client->path('https://logs.example.com/{scriptId}', ['scriptId' => \$scriptId])", $logs);
+        self::assertStringContainsString('`GET https://logs.example.com/{scriptId}`', $logs);
+        self::assertStringContainsString("\$this->client->send('GET', '/scripts')", $logs);
+        self::assertStringContainsString("public const BASE_URL = 'https://api.example.com/v1';", $files['TestApi.php']);
+    }
+
+    public function testNamesParametersFromConfig(): void
+    {
+        $spec = [
+            'paths' => [
+                '/logs' => [
+                    'get' => [
+                        'tags' => ['Logs'],
+                        'summary' => 'List Logs',
+                        'parameters' => [
+                            ['name' => 'type', 'in' => 'query', 'schema' => ['type' => 'string']],
+                            ['name' => 'Type', 'in' => 'query', 'schema' => ['type' => 'string']],
+                        ],
+                        'responses' => ['204' => ['description' => 'None']],
+                    ],
+                ],
+            ],
+        ];
+        $config = self::CONFIG + ['paramNames' => ['GET /logs' => ['query:Type' => 'typeLabel']]];
+
+        $generator = new SpecGenerator($spec, $config, 'App\\Api');
+        $logs = $generator->generate()['Resource/Logs.php'];
+
+        self::assertStringContainsString('public function listLogs(?string $type = null, ?string $typeLabel = null): void', $logs);
+        self::assertStringContainsString("'Type' => \$typeLabel", $logs);
+        self::assertSame('?string $typeLabel = null', $generator->surface()['operations']['GET /logs']['params']['query:Type'] ?? null);
+    }
+
+    public function testLockedParameterNamesWinOverConfig(): void
+    {
+        $locked = ['operations' => ['GET /pullzone/{id}' => [
+            'method' => 'PullZone::getPullZone',
+            'params' => ['path:id' => 'int $id', 'query:includeCertificate' => '?bool $withCertificate = null'],
+            'returns' => 'mixed',
+        ]], 'enums' => []];
+        $config = self::CONFIG + ['paramNames' => ['GET /pullzone/{id}' => ['query:includeCertificate' => 'certificate']]];
+
+        $pullZone = (new SpecGenerator(self::spec(), $config, 'App\\Api', $locked))->generate()['Resource/PullZone.php'];
+
+        self::assertStringContainsString('?bool $withCertificate = null', $pullZone);
+    }
 }

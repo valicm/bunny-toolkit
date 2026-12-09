@@ -51,6 +51,9 @@ namespace Valicm\BunnyToolkit\Api\Core;
  * @phpstan-type AddHostnameRequestModel array{
  *     Hostname: string,
  * }
+ * @phpstan-type AddPullZoneTagsModel array{
+ *     Tags?: list<PullZoneTagModel>|null,
+ * }
  * @phpstan-type ApiErrorData array{
  *     ErrorKey?: string|null,
  *     Field?: string|null,
@@ -190,6 +193,15 @@ namespace Valicm\BunnyToolkit\Api\Core;
  *     Success?: bool,
  *     Message?: string|null,
  * }
+ * @phpstan-type CopyScopedApiKeyRequest array{
+ *     Name: string,
+ *     Description?: string|null,
+ *     ValidIps?: list<string>|null,
+ *     Expiry?: string|null,
+ *     Permissions?: list<string>|null,
+ *     Resources?: array<string, list<string>>|null,
+ *     GlobalAllow?: bool|null,
+ * }
  * @phpstan-type CountryModel array{
  *     Name?: string|null,
  *     IsoCode?: string|null,
@@ -198,6 +210,19 @@ namespace Valicm\BunnyToolkit\Api\Core;
  *     TaxPrefix?: string|null,
  *     FlagUrl?: string|null,
  *     PopList?: list<string>|null,
+ * }
+ * @phpstan-type CreateScopedApiKeyRequest array{
+ *     Name: string,
+ *     Description?: string|null,
+ *     ValidIps?: list<string>|null,
+ *     Expiry?: string|null,
+ *     Permissions?: list<string>|null,
+ *     Resources?: array<string, list<string>>|null,
+ *     GlobalAllow?: bool,
+ * }
+ * @phpstan-type CreateScopedApiKeyResponse array{
+ *     Id?: string|null,
+ *     Key?: string|null,
  * }
  * @phpstan-type DnsRecordEnviromentalVariableModel array{
  *     Name?: string|null,
@@ -343,6 +368,17 @@ namespace Valicm\BunnyToolkit\Api\Core;
  *     ASN?: int,
  *     OrganizationName?: string|null,
  *     City?: string|null,
+ * }
+ * @phpstan-type GetScopedApiKeyResponse array{
+ *     Id?: string|null,
+ *     Name?: string|null,
+ *     Description?: string|null,
+ *     ValidIps?: list<string>|null,
+ *     Expiry?: string|null,
+ *     Permissions?: list<string>|null,
+ *     Resources?: array<string, list<ScopedResourceNameResponse>>|null,
+ *     OwnerId?: string|null,
+ *     GlobalAllow?: bool,
  * }
  * @phpstan-type GetUserAuditLogResponse array{
  *     Logs?: list<UserAuditLog>|null,
@@ -542,6 +578,18 @@ namespace Valicm\BunnyToolkit\Api\Core;
  * }
  * @phpstan-type PaginationListModelOfDnsZoneModel array{
  *     Items?: list<DnsZoneModel>|null,
+ *     CurrentPage?: int,
+ *     TotalItems?: int,
+ *     HasMoreItems?: bool,
+ * }
+ * @phpstan-type PaginationListModelOfGetScopedApiKeyResponse array{
+ *     Items?: list<GetScopedApiKeyResponse>|null,
+ *     CurrentPage?: int,
+ *     TotalItems?: int,
+ *     HasMoreItems?: bool,
+ * }
+ * @phpstan-type PaginationListModelOfPullZoneTagsModel array{
+ *     Items?: list<PullZoneTagsModel>|null,
  *     CurrentPage?: int,
  *     TotalItems?: int,
  *     HasMoreItems?: bool,
@@ -1071,6 +1119,14 @@ namespace Valicm\BunnyToolkit\Api\Core;
  *     CacheKeyHeaders?: string|null,
  *     LoadBalancerId?: int|null,
  * }
+ * @phpstan-type PullZoneTagModel array{
+ *     Key?: string|null,
+ *     Value?: string|null,
+ * }
+ * @phpstan-type PullZoneTagsModel array{
+ *     PullZoneId?: int,
+ *     Tags?: list<PullZoneTagModel>|null,
+ * }
  * @phpstan-type RegionModel array{
  *     Id?: int,
  *     Name?: string|null,
@@ -1105,6 +1161,18 @@ namespace Valicm\BunnyToolkit\Api\Core;
  *     RequestsSavedChart?: array<string, int>|null,
  *     TotalRequestsRetried?: float,
  *     TotalRequestsSaved?: float,
+ * }
+ * @phpstan-type ScopedPermissionInfo array{
+ *     WildcardOnly?: bool,
+ * }
+ * @phpstan-type ScopedResourceNameResponse array{
+ *     Id?: string|null,
+ *     Name?: string|null,
+ * }
+ * @phpstan-type ScopedResourceTypeInfo array{
+ *     DisplayName?: string|null,
+ *     Description?: string|null,
+ *     Permissions?: array<string, ScopedPermissionInfo>|null,
  * }
  * @phpstan-type SearchResultItemModel array{
  *     Type?: string|null,
@@ -1261,7 +1329,7 @@ namespace Valicm\BunnyToolkit\Api\Core;
  * }
  * @phpstan-type UsageBreakdown array{
  *     Usage?: float,
- *     TotalUnits?: int,
+ *     TotalUnits?: float,
  *     MeasuringUnit?: string|null,
  * }
  * @phpstan-type UserAuditLog array{

@@ -91,6 +91,22 @@ final class RemovedOperationsTest extends TestCase
         ], $kept);
     }
 
+    public function testKeptOperationCarriesItsPathsServer(): void
+    {
+        $old = self::newSpec();
+        $paths = Json::map($old, 'paths');
+        $paths['/legacy'] = [
+            'servers' => [['url' => 'https://logs.example.com']],
+            'get' => ['summary' => 'Legacy', 'responses' => []],
+        ];
+        $old['paths'] = $paths;
+
+        $kept = RemovedOperations::update($old, self::newSpec(), [], self::LOCKED, '2026-10-26');
+
+        $legacy = Json::map(Json::map(Json::map($kept, 'paths'), '/legacy'), 'get');
+        self::assertSame([['url' => 'https://logs.example.com']], $legacy['servers'] ?? null);
+    }
+
     public function testKeepsEarlierOperationsUntilBunnyBringsThemBack(): void
     {
         $earlier = [
@@ -137,6 +153,13 @@ final class RemovedOperationsTest extends TestCase
         $spec = RemovedOperations::merge(self::newSpec(), $kept);
 
         self::assertSame('Get Pull Zone', Json::str(Json::map(Json::map($spec, 'paths'), '/pullzone/{id}')['get'] ?? null, 'summary'));
+    }
+
+    public function testExperimentalApisKeepNothing(): void
+    {
+        self::assertTrue(RemovedOperations::appliesTo(['file' => 'specs/core.json']));
+        self::assertTrue(RemovedOperations::appliesTo(['experimental' => false]));
+        self::assertFalse(RemovedOperations::appliesTo(['experimental' => true]));
     }
 
     public function testFileLivesNextToTheSpec(): void
